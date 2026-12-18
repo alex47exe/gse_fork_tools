@@ -1033,7 +1033,7 @@ def main():
         help()
         sys.exit(1)
     
-    client = SteamClient()
+    client = SteamClient(protocol=SteamClient.PROTOCOL_WEBSOCKET)
 
     USERNAME = "" 
     PASSWORD = ""
@@ -1107,11 +1107,16 @@ def main():
         REFRESH_TOKEN = refresh_tokens.get(USERNAME)
 
         webauth, result = WebAuth(USERNAME), None
+        connect_tries = 5
         while result in (
             EResult.TryAnotherCM, EResult.ServiceUnavailable,
-            EResult.InvalidPassword, None):
+            EResult.InvalidPassword, EResult.Fail, None):
 
-            if result in (EResult.TryAnotherCM, EResult.ServiceUnavailable):
+            if result in (EResult.TryAnotherCM, EResult.ServiceUnavailable, EResult.Fail):
+                connect_tries -= 1
+                if connect_tries <= 0:
+                    print("___ Could not connect to Steam CM servers (check firewall/VPN, ports 443 or 27017-27037)")
+                    sys.exit(1)
                 if steam_try_again and result == EResult.ServiceUnavailable:
                     while True:
                         answer = input("Steam is down. Try again? [y/n]: ").lower()
