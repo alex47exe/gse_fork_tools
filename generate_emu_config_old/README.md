@@ -212,6 +212,55 @@ flowchart LR
 - An Internet connection. Connectivity is checked over HTTPS with a DNS fallback.
 - Dependencies from [`requirements.txt`](./requirements.txt)
 
+## Setup
+
+You can install and run the generator with either a standard Python virtual environment or [`uv`](https://docs.astral.sh/uv/getting-started/installation/).
+
+### Python virtual environment + pip
+
+**Windows (PowerShell):**
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python generate_emu_config.py 480
+```
+
+If PowerShell execution policy blocks `.ps1` activation, invoke the environment directly:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe generate_emu_config.py 480
+```
+
+**Linux / macOS:**
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python generate_emu_config.py 480
+```
+
+Replace `python3.12` with `python3` if your Python 3.12+ interpreter uses that name.
+
+### uv
+
+`uv` can create the `.venv`, install the dependencies and run the script without activation. The same commands work in PowerShell and Bash:
+
+```bash
+uv venv --python 3.12
+uv pip install -r requirements.txt
+uv run python generate_emu_config.py 480
+```
+
+`uv run` automatically uses the `.venv` in the current folder. If Python 3.12 is unavailable locally, newer `uv` versions can download a suitable Python; alternatively omit `--python 3.12` to use an installed compatible interpreter.
+
+After setup, use `python generate_emu_config.py ...` with the venv active, or `uv run python generate_emu_config.py ...` from the tool folder.
+
 ## Usage
 
 ```bash
@@ -222,6 +271,7 @@ Run with no arguments to print the current switch list:
 
 ```bash
 python generate_emu_config.py
+# or: uv run python generate_emu_config.py
 ```
 
 Examples:

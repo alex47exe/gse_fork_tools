@@ -172,18 +172,71 @@ New switches: `-cdx_sc`, `-cdx_all`, `-rne`, `-rne_steak`, `-rne_sc`, `-rne_all`
 
 ## Quick start
 
-From `generate_emu_config_old/`, install dependencies and run:
+Run the setup commands from the repository root; each block enters `generate_emu_config_old/` first.
 
-```bash
+### Option 1 — Python virtual environment and pip
+
+Create an isolated environment with Python 3.12 or newer, install `requirements.txt`, and run the script.
+
+**Windows (PowerShell):**
+
+```powershell
+cd generate_emu_config_old
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python generate_emu_config.py 480
+```
+
+If PowerShell blocks activation, run the environment's Python directly instead:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe generate_emu_config.py 480
+```
+
+**Linux / macOS:**
+
+```bash
+cd generate_emu_config_old
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python generate_emu_config.py 480
+```
+
+If `python3.12` is not installed under that exact name, use `python3 -m venv .venv` with a Python 3.12+ interpreter.
+
+### Option 2 — uv (Python environment and package manager)
+
+[`uv`](https://docs.astral.sh/uv/getting-started/installation/) can create the environment, manage Python versions and run the script without activation. The same commands work in PowerShell and Bash:
+
+```bash
+cd generate_emu_config_old
+uv venv --python 3.12
+uv pip install -r requirements.txt
+uv run python generate_emu_config.py 480
+```
+
+`uv` will use the `.venv` created in the tool folder. If Python 3.12 is not installed locally, newer `uv` versions can fetch a suitable interpreter automatically. You can also omit `--python 3.12` to use an already-installed compatible Python.
+
+After setup, run the full example with either `python` or `uv run python`:
+
+```bash
+# Python (with the venv active)
 python generate_emu_config.py -img -scr -vids_max -scx -emu_all -acw -clr 421050 480
+
+# uv (no activation needed)
+uv run python generate_emu_config.py -img -scr -vids_max -scx -emu_all -acw -clr 421050 480
 ```
 
 Run with no arguments to print the current switch list:
 
 ```bash
 python generate_emu_config.py
+# or: uv run python generate_emu_config.py
 ```
 
 Useful examples:
