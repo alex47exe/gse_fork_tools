@@ -1,10 +1,18 @@
-# generate_emu_config
+<p align="center">
+  <img src="../assets/logo.svg" alt="GSE Fork Tools logo" width="84" height="84">
+</p>
+
+<h1 align="center">generate_emu_config</h1>
+
+<p align="center">
+  <img src="../assets/gen_emu_config_banner.svg" alt="generate_emu_config banner" width="100%">
+</p>
 
 `generate_emu_config` is the command-line generator for GSE/Goldberg Steam emulator setups. It builds a complete `steam_settings` folder, downloads supporting app metadata and media, and can generate configs for multiple other Steam emulators and DLC unlockers from the same Steam product data.
 
 This is the actively maintained fork of [Detanup01/gbe_fork_tools](https://github.com/Detanup01/gbe_fork_tools). See the [root README](../Readme.md) for the project overview and repository layout.
 
-## Overview
+## ✨ Overview
 
 - Generates a complete preset-based `steam_settings` directory instead of a minimal fragment.
 - Fetches Steam app details, depots, DLC, branches, supported languages, controller configurations, inventory, achievements and stats.
@@ -13,7 +21,7 @@ This is the actively maintained fork of [Detanup01/gbe_fork_tools](https://githu
 - Packages Achievement Watcher schemas into `steam_misc/extra_acw/extra_acw.zip`.
 - Supports Windows, Linux and macOS Python environments with cross-platform path handling.
 
-## How it works
+## 🗺️ How it works
 
 ```mermaid
 flowchart TB
@@ -99,7 +107,7 @@ flowchart TB
 
 The generator never invents a minimal config from scratch: it starts with the repository's complete commented preset templates, then updates or adds only the app-specific data.
 
-## Key differences from upstream
+## 🔀 Key differences from upstream
 
 | Area | Upstream `Detanup01/gbe_fork_tools` | This fork |
 | --- | --- | --- |
@@ -113,21 +121,21 @@ The generator never invents a minimal config from scratch: it starts with the re
 | App ID discovery | App IDs are supplied manually. | Adds `-find`, Google/Bing fallback search and the Windows `appid_finder` AutoIt helper. |
 | Packaging and docs | Basic scripts and brief usage notes. | Preset folders, Windows `.cfg`/`.exe` launchers, `bat/` profiles, packaging scripts, workflows, helper tools and detailed documentation. |
 
-## Emulator and DLC-unlocker generator matrix
+## 🧩 Emulator and DLC-unlocker generator matrix
 
 All outputs are placed below `steam_misc/extra_crk/` inside the app output folder.
 
 | Generator | Module | Switches | Output path | Type / notes |
 | --- | --- | --- | --- | --- |
-| CODEX | `external_components/cdx_gen.py` | `-cdx`, `-cdx_sc`, `-cdx_all` | `CODEX/steam_emu.ini`, `CODEX/SteamClient/steam_emu.ini` | Offline emulator; ASCII logo, `[Crack]` entries, optional interface versions. API-only includes `[AchievementIcons]`, `[HTTP]`, `[Avatar]`. |
-| RUNE | `external_components/rne_gen.py` | `-rne`, `-rne_steak`, `-rne_sc`, `-rne_all` | `RUNE/steam_emu.ini`, `RUNE/Steakclient/steak_emu.ini`, `RUNE/SteamClient/steam_emu.ini` | Offline emulator; ASCII logo, `[Crack]` entries. Profiles share settings and differ in output filename/path. |
-| TENOKE | `external_components/tnk_gen.py` | `-tenoke` / `-tnk` | `TENOKE/tenoke.ini` | Offline config with DLC list, localized achievement names/descriptions, account/country and overlay fields. |
-| OnlineFix | `external_components/onlinefix_gen.py` | `-onlinefix` / `-onfix` | `OnlineFix/OnlineFix.ini` | Online fix + emulation config; DLC/achievement mapping. `[Hashes]` omitted unless supplied explicitly. |
-| ALI213 | `external_components/ali213_gen.py` | `-ali213` | `ALI213/SteamConfig.ini` | Offline emulator; DLC list plus network, redirect and Steam-stub options. |
-| CreamAPI | `external_components/creamapi_gen.py` | `-creamapi` / `-cream` | `CreamAPI/cream_api.ini` | DLC unlocker proxy; requires original Steam API and legitimate Steam. |
-| SmokeAPI v4 | `external_components/smoke_gen.py` | `-smokeapi` | `SmokeAPI/SmokeAPI.config.json` | Legacy DLC/inventory unlocker (JSON schema v4); requires original Steam API. |
-| Smoke v5 | `external_components/smoke_gen.py` | `-smoke` / `-smoke_v5` | `Smoke/smoke.config.zon` | Active Smoke replacement (ZON format); requires original Steam API. |
-| All generators | — | `-emu_all` | All of the above | Generates all CODEX/RUNE profiles, TENOKE, OnlineFix, ALI213, CreamAPI, SmokeAPI v4 and Smoke v5. |
+| <img src="../assets/icons/codex.svg" width="22" height="22" alt=""> **CODEX** | `external_components/cdx_gen.py` | `-cdx`, `-cdx_sc`, `-cdx_all` | `CODEX/steam_emu.ini`, `CODEX/SteamClient/steam_emu.ini` | Offline emulator; ASCII logo, `[Crack]` entries, optional interface versions. API-only includes `[AchievementIcons]`, `[HTTP]`, `[Avatar]`. |
+| <img src="../assets/icons/rune.svg" width="22" height="22" alt=""> **RUNE** | `external_components/rne_gen.py` | `-rne`, `-rne_steak`, `-rne_sc`, `-rne_all` | `RUNE/steam_emu.ini`, `RUNE/Steakclient/steak_emu.ini`, `RUNE/SteamClient/steam_emu.ini` | Offline emulator; ASCII logo, `[Crack]` entries. Profiles share settings and differ in output filename/path. |
+| <img src="../assets/icons/tenoke.svg" width="22" height="22" alt=""> **TENOKE** | `external_components/tnk_gen.py` | `-tenoke` / `-tnk` | `TENOKE/tenoke.ini` | Offline config with DLC list, localized achievement names/descriptions, account/country and overlay fields. |
+| <img src="../assets/icons/onlinefix.svg" width="22" height="22" alt=""> **OnlineFix** | `external_components/onlinefix_gen.py` | `-onlinefix` / `-onfix` | `OnlineFix/OnlineFix.ini` | Online fix + emulation config; DLC/achievement mapping. `[Hashes]` omitted unless supplied explicitly. |
+| <img src="../assets/icons/ali213.svg" width="22" height="22" alt=""> **ALI213** | `external_components/ali213_gen.py` | `-ali213` | `ALI213/SteamConfig.ini` | Offline emulator; DLC list plus network, redirect and Steam-stub options. |
+| <img src="../assets/icons/creamapi.svg" width="22" height="22" alt=""> **CreamAPI** | `external_components/creamapi_gen.py` | `-creamapi` / `-cream` | `CreamAPI/cream_api.ini` | DLC unlocker proxy; requires original Steam API and legitimate Steam. |
+| <img src="../assets/icons/smoke.svg" width="22" height="22" alt=""> **SmokeAPI v4** | `external_components/smoke_gen.py` | `-smokeapi` | `SmokeAPI/SmokeAPI.config.json` | Legacy DLC/inventory unlocker (JSON schema v4); requires original Steam API. |
+| <img src="../assets/icons/smoke.svg" width="22" height="22" alt=""> **Smoke v5** | `external_components/smoke_gen.py` | `-smoke` / `-smoke_v5` | `Smoke/smoke.config.zon` | Active Smoke replacement (ZON format); requires original Steam API. |
+| 🧰 **All generators** | — | `-emu_all` | All of the above | Generates all CODEX/RUNE profiles, TENOKE, OnlineFix, ALI213, CreamAPI, SmokeAPI v4 and Smoke v5. |
 
 > CreamAPI and SmokeAPI/Smoke are DLC/inventory unlocker proxies that require the game's original Steam API and a legitimate Steam setup. They are not standalone offline emulators like Goldberg, CODEX, RUNE or TENOKE.
 
@@ -205,18 +213,18 @@ flowchart LR
     class CDXOUT,RNEOUT,TNKOUT,ONFOUT,ALIOUT,CRMOUT,SMKOUT out;
 ```
 
-## Requirements
+## 📦 Requirements
 
 - Python 3.12+ when running from source or building
 - A Steam account for full data access. Anonymous login (`-anon`) is supported but has limited access to Steam data.
 - An Internet connection. Connectivity is checked over HTTPS with a DNS fallback.
 - Dependencies from [`requirements.txt`](./requirements.txt)
 
-## Setup
+## ⚙️ Setup
 
 You can install and run the generator with either a standard Python virtual environment or [`uv`](https://docs.astral.sh/uv/getting-started/installation/).
 
-### Python virtual environment + pip
+### 🐍 Python virtual environment + pip
 
 **Windows (PowerShell):**
 
@@ -247,7 +255,7 @@ python generate_emu_config.py 480
 
 Replace `python3.12` with `python3` if your Python 3.12+ interpreter uses that name.
 
-### uv
+### ⚡ uv
 
 `uv` can create the `.venv`, install the dependencies and run the script without activation. The same commands work in PowerShell and Bash:
 
@@ -261,7 +269,7 @@ uv run python generate_emu_config.py 480
 
 After setup, use `python generate_emu_config.py ...` with the venv active, or `uv run python generate_emu_config.py ...` from the tool folder.
 
-## Usage
+## 🚀 Usage
 
 ```bash
 generate_emu_config [switches] <appid 1> [appid 2] ...
@@ -290,7 +298,7 @@ generate_emu_config -cdx_all -rne_all -tenoke -onlinefix -ali213 -creamapi -smok
 generate_emu_config -img -scr -vids_low -scx -acw 421050 480
 ```
 
-## Switches
+## 🎛️ Switches
 
 ### General
 
@@ -340,7 +348,7 @@ generate_emu_config -img -scr -vids_low -scx -acw 421050 480
 | `-skip_inv` | Skip downloading and generating inventory files. |
 | `-skip_cld` | Skip parsing cloud-save directories. |
 
-## Presets (`_DEFAULT`)
+## 🧱 Presets (`_DEFAULT`)
 
 Generated configs start from complete commented templates instead of minimal fragments:
 
@@ -391,7 +399,7 @@ The bundled default preset includes:
 
 To create your own preset, copy `_DEFAULT/1` to `_DEFAULT/2` (or another slot) and edit the files.
 
-## Authentication
+## 🔐 Authentication
 
 You can enter credentials interactively or automate them.
 
@@ -435,7 +443,7 @@ With `-tok`, successful logins save a refresh token to `refresh_tokens.json` bes
 
 The generator uses Steam WebSocket CM connections (port 443) for current Steam authentication behavior. If login fails, make sure your firewall/VPN allows outgoing connections to Steam CM servers.
 
-## `top_owners_ids.txt`
+## 📋 `top_owners_ids.txt`
 
 Achievement and stats data is queried using public Steam IDs in Steam64 format. A default list is built into the script and a sample list is included in this folder.
 
@@ -449,7 +457,7 @@ You can also create `top_owners_ids.txt` manually with one Steam64 ID per line. 
 
 When generated from `top_owners_ids.html`, the helper also writes `top_owners_ids_alt1.txt` and `top_owners_ids_alt2.txt` for easy copying in comma-separated formats.
 
-## Output layout
+## 📤 Output layout
 
 By default the output is written under `_OUTPUT/` beside the tool:
 
@@ -590,14 +598,14 @@ The CODEX and RUNE `[Interfaces]` sections list all 39 interface keys recognized
 | `steam_misc/app_scx/` | Steam Card Exchange images and INI metadata |
 | `steam_misc/app_screens/`, `app_videos/` | Screenshots, thumbnails and videos |
 
-## Cross-platform notes
+## 🌍 Cross-platform notes
 
 - Path joins use `os.path` and the shared `join_path()` helper, so Windows-style path fragments work on Windows, Linux and macOS.
 - Python code includes `Darwin` handling for path redaction and launcher detection.
 - Printed `DEF_DIR` and `OUT_DIR` paths mask the local username (`%username%` on Windows, `$user` on Linux/macOS) and safely fall back when the environment variable is missing.
 - Build scripts and GitHub Actions workflows are included for Windows and Linux. There is no macOS build workflow in this repository yet; macOS users can run from Python source with the dependencies installed.
 
-## Bundled helpers and Windows launchers
+## 🧰 Bundled helpers and Windows launchers
 
 - Preconfigured Windows launcher profiles are included as `.cfg` + `.exe` pairs:
   - `generate_emu_config.py_ini` — installs the Python dependencies
@@ -608,7 +616,7 @@ The CODEX and RUNE `[Interfaces]` sections list all 39 interface keys recognized
 - `_DEFAULT/0` is the shared base copied into every output. It includes the emulator version marker, `gse_acw_helper`, `gse_debug_switch`, `gse_generate_interfaces` and `gse_lobby_connect` launchers, plus `steam_misc/tools` helpers (`7za`, `au3` and batch scripts).
 - `external_components/pcgw_page.py` is an optional PCGamingWiki download helper module; it is not invoked by the default generation flow.
 
-## Building from source
+## 🏗️ Building from source
 
 Windows:
 
@@ -628,7 +636,7 @@ sudo ./rebuild_linux.sh
 
 Build outputs are written under `bin/win` or `bin/linux`. Optional packaging scripts are `package_win.bat` and `package_linux.sh`.
 
-## Troubleshooting
+## 🩺 Troubleshooting
 
 - **Offline / no internet error:** the connection check tries HTTPS first and falls back to DNS servers `8.8.8.8` and `1.1.1.1`. Check proxy, VPN, firewall and DNS settings.
 - **Steam login hangs or fails:** ensure outgoing access to Steam CM WebSocket port `443` is allowed. Legacy TCP CM ports `27017-27037` may also be checked by older network setups. Prefer a Steam Guard-protected account if you see repeated `client_id` errors.
@@ -636,9 +644,10 @@ Build outputs are written under `bin/win` or `bin/linux`. Optional packaging scr
 - **Missing achievement images:** recent versions try multiple Steam CDN hosts and URL formats for each image. If an image is still missing, include the app ID and the missing file name in an issue report.
 - **Regenerating cleanly:** use `-clr` with the default output mode. `-clr` is intentionally ignored with `-rel_raw`.
 
-## Attributions and credits
+## 🙏 Attributions and credits
 
 - Original tool and Goldberg emulator work: Mr_Goldberg and contributors.
 - Upstream tools repository: [Detanup01/gbe_fork_tools](https://github.com/Detanup01/gbe_fork_tools).
 - Windows icon by [FroyoShark](https://www.iconarchive.com/artist/froyoshark.html), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- README banner, logo and emulator glyph icons are original SVG assets in [`../assets/`](../assets).
 - See the repository [`LICENSE`](../LICENSE) and component-specific license files for details.

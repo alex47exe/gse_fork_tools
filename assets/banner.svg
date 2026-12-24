@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="bannerTitle bannerDesc">
+  <title id="bannerTitle">GSE Fork Tools</title>
+  <desc id="bannerDesc">Banner for GSE Fork Tools: generate_emu_config_old, a Steam config, metadata and emulator toolkit.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b18"/>
+      <stop offset="0.55" stop-color="#0c1730"/>
+      <stop offset="1" stop-color="#0d2b33"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f0f9ff"/>
+      <stop offset="0.55" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="pill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f2942"/>
+      <stop offset="1" stop-color="#0f2f33"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#38bdf8" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="280" rx="22" fill="url(#bg)"/>
+  <rect width="1200" height="280" rx="22" fill="url(#grid)"/>
+  <circle cx="1020" cy="20" r="120" fill="#0ea5e9" fill-opacity="0.10"/>
+  <circle cx="860" cy="270" r="130" fill="#2dd4bf" fill-opacity="0.08"/>
+  <path d="M0 248 C220 210 320 286 560 244 C780 206 900 276 1200 220 L1200 280 L0 280 Z" fill="#07101f" fill-opacity="0.45"/>
+
+  <g transform="translate(58 72)" filter="url(#glow)">
+    <rect width="128" height="128" rx="30" fill="#081224" stroke="url(#accent)" stroke-width="3"/>
+    <rect x="10" y="10" width="108" height="108" rx="22" fill="#0b1930" stroke="#1e3a5f" stroke-width="1.5"/>
+    <path d="M28 44 L48 64 L28 84" fill="none" stroke="#5eead4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M58 44 H96" fill="none" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="96" cy="84" r="6" fill="#2dd4bf"/>
+    <path d="M58 84 H78" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <text x="218" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-1" fill="url(#titleGrad)">GSE Fork Tools</text>
+  <text x="220" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#cbd5e1">generate_emu_config_old · metadata, media &amp; emulator configs</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#dbeafe">
+    <rect x="220" y="172" width="92" height="32" rx="16" fill="url(#pill)" stroke="#1d4ed8" stroke-opacity="0.6"/>
+    <text x="266" y="193" text-anchor="middle">Presets</text>
+    <rect x="322" y="172" width="140" height="32" rx="16" fill="url(#pill)" stroke="#0ea5e9" stroke-opacity="0.55"/>
+    <text x="392" y="193" text-anchor="middle">Multi-emulator</text>
+    <rect x="472" y="172" width="130" height="32" rx="16" fill="url(#pill)" stroke="#14b8a6" stroke-opacity="0.55"/>
+    <text x="537" y="193" text-anchor="middle">Cross-platform</text>
+    <rect x="612" y="172" width="128" height="32" rx="16" fill="url(#pill)" stroke="#22c55e" stroke-opacity="0.45"/>
+    <text x="676" y="193" text-anchor="middle">Steam metadata</text>
+  </g>
+
+  <g transform="translate(790 40)">
+    <rect width="360" height="200" rx="18" fill="#050b16" stroke="#1e3a5f" stroke-width="1.5"/>
+    <rect x="1" y="1" width="358" height="34" rx="17" fill="#0b1830"/>
+    <circle cx="24" cy="18" r="5" fill="#f87171"/>
+    <circle cx="42" cy="18" r="5" fill="#fbbf24"/>
+    <circle cx="60" cy="18" r="5" fill="#34d399"/>
+    <text x="88" y="23" font-family="Consolas, monospace" font-size="13" fill="#94a3b8">~ / gse_fork_tools</text>
+    <g font-family="Consolas, 'Courier New', monospace" font-size="13">
+      <text x="20" y="66" fill="#7dd3fc">$</text>
+      <text x="36" y="66" fill="#e2e8f0">generate_emu_config -emu_all 421050</text>
+      <text x="20" y="94" fill="#5eead4">→</text>
+      <text x="36" y="94" fill="#cbd5e1">steam_settings/ + steam_misc/</text>
+      <text x="20" y="122" fill="#5eead4">→</text>
+      <text x="36" y="122" fill="#cbd5e1">CODEX · RUNE · TENOKE</text>
+      <text x="20" y="150" fill="#5eead4">→</text>
+      <text x="36" y="150" fill="#cbd5e1">OnlineFix · ALI213 · CreamAPI</text>
+      <text x="36" y="176" fill="#94a3b8">SmokeAPI v4 / Smoke v5 · ACW</text>
+    </g>
+  </g>
+</svg>

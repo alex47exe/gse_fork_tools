@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="ALI213">
+  <title>ALI213</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fda4af"/>
+      <stop offset="1" stop-color="#e11d48"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#210b12" stroke="url(#g)" stroke-width="2.5"/>
+  <rect x="8" y="8" width="48" height="48" rx="10" fill="#37131d" stroke="#7a2438" stroke-width="1"/>
+  <text x="32" y="39" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" letter-spacing="0.5" fill="url(#g)">ALI</text>
+  <circle cx="49" cy="15" r="2.2" fill="#fda4af"/>
+</svg>

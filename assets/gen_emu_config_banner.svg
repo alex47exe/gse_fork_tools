@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-labelledby="bannerTitle bannerDesc">
+  <title id="bannerTitle">generate_emu_config</title>
+  <desc id="bannerDesc">Banner for the generate_emu_config CLI from GSE Fork Tools.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06101e"/>
+      <stop offset="0.55" stop-color="#0b1b34"/>
+      <stop offset="1" stop-color="#0d2a2e"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="0.5" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#38bdf8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="220" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="220" rx="20" fill="url(#grid)"/>
+  <circle cx="1080" cy="0" r="120" fill="#0ea5e9" fill-opacity="0.12"/>
+  <circle cx="760" cy="240" r="120" fill="#2dd4bf" fill-opacity="0.08"/>
+
+  <g transform="translate(56 54)">
+    <rect width="112" height="112" rx="26" fill="#071426" stroke="url(#accent)" stroke-width="3"/>
+    <path d="M25 40 L43 56 L25 72" fill="none" stroke="#5eead4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M51 40 H87" fill="none" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round"/>
+    <path d="M51 72 H76" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="87" cy="72" r="5" fill="#2dd4bf"/>
+  </g>
+
+  <text x="204" y="95" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="-0.5" fill="url(#titleGrad)">generate_emu_config</text>
+  <text x="206" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#cbd5e1">Preset-based GSE/Goldberg config generator &amp; metadata toolkit</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#dbeafe">
+    <rect x="206" y="156" width="144" height="30" rx="15" fill="#0d2740" stroke="#0ea5e9" stroke-opacity="0.55"/>
+    <text x="278" y="176" text-anchor="middle">steam_settings</text>
+    <rect x="362" y="156" width="132" height="30" rx="15" fill="#0d2735" stroke="#14b8a6" stroke-opacity="0.55"/>
+    <text x="428" y="176" text-anchor="middle">achievements</text>
+    <rect x="506" y="156" width="98" height="30" rx="15" fill="#0d2735" stroke="#22c55e" stroke-opacity="0.45"/>
+    <text x="555" y="176" text-anchor="middle">media</text>
+    <rect x="616" y="156" width="162" height="30" rx="15" fill="#0d2735" stroke="#a855f7" stroke-opacity="0.5"/>
+    <text x="697" y="176" text-anchor="middle">extra_crk configs</text>
+  </g>
+
+  <g transform="translate(836 42)">
+    <rect width="318" height="136" rx="16" fill="#050b16" stroke="#1e3a5f" stroke-width="1.5"/>
+    <circle cx="22" cy="20" r="4" fill="#f87171"/>
+    <circle cx="38" cy="20" r="4" fill="#fbbf24"/>
+    <circle cx="54" cy="20" r="4" fill="#34d399"/>
+    <g font-family="Consolas, 'Courier New', monospace" font-size="13">
+      <text x="20" y="54" fill="#7dd3fc">$</text>
+      <text x="36" y="54" fill="#e2e8f0">uv run python</text>
+      <text x="36" y="76" fill="#e2e8f0">generate_emu_config.py 421050</text>
+      <text x="20" y="104" fill="#5eead4">→</text>
+      <text x="36" y="104" fill="#94a3b8">_OUTPUT/421050/ built</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="logoTitle logoDesc">
+  <title id="logoTitle">GSE Fork Tools logo</title>
+  <desc id="logoDesc">Stylized terminal prompt and network nodes for GSE Fork Tools.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071021"/>
+      <stop offset="0.6" stop-color="#0b1b34"/>
+      <stop offset="1" stop-color="#0c2b2f"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.55" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#22c55e"/>
+    </linearGradient>
+    <linearGradient id="glyph" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0f2fe"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#38bdf8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect x="4" y="4" width="248" height="248" rx="58" fill="url(#bg)" stroke="url(#ring)" stroke-width="6"/>
+  <rect x="16" y="16" width="224" height="224" rx="48" fill="url(#grid)"/>
+
+  <g filter="url(#glow)">
+    <path d="M64 78 L104 118 L64 158" fill="none" stroke="url(#glyph)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M122 78 H184" fill="none" stroke="#7dd3fc" stroke-width="14" stroke-linecap="round"/>
+    <path d="M122 158 H164" fill="none" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="190" cy="158" r="10" fill="#2dd4bf"/>
+  </g>
+
+  <g fill="#38bdf8" fill-opacity="0.75">
+    <circle cx="198" cy="62" r="4"/>
+    <circle cx="214" cy="94" r="3"/>
+    <circle cx="42" cy="202" r="4"/>
+    <circle cx="70" cy="216" r="3"/>
+  </g>
+  <path d="M198 62 L214 94 L190 140" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2"/>
+  <path d="M42 202 L70 216 L164 176" fill="none" stroke="#2dd4bf" stroke-opacity="0.35" stroke-width="2"/>
+</svg>
