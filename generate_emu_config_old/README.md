@@ -1,8 +1,69 @@
-# generate_emu_config_old
+# generate_emu_config
 
-`generate_emu_config` is the command-line tool that generates a complete `steam_settings` folder and supporting metadata for a GSE/Goldberg Steam emulator setup.
+`generate_emu_config` is the command-line generator for GSE/Goldberg Steam emulator setups. It builds a complete `steam_settings` folder, downloads supporting app metadata and media, and can generate configs for multiple other Steam emulators and DLC unlockers from the same Steam product data.
 
-This is the improved fork of [Detanup01/gbe_fork_tools](https://github.com/Detanup01/gbe_fork_tools). See the [root README](../Readme.md) for a comparison with upstream.
+This is the actively maintained fork of [Detanup01/gbe_fork_tools](https://github.com/Detanup01/gbe_fork_tools). See the [root README](../Readme.md) for the project overview and repository layout.
+
+## Overview
+
+- Generates a complete preset-based `steam_settings` directory instead of a minimal fragment.
+- Fetches Steam app details, depots, DLC, branches, supported languages, controller configurations, inventory, achievements and stats.
+- Optionally downloads artwork, screenshots/thumbnails, low/max-quality videos and Steam Card Exchange market images.
+- Generates additional configs for CODEX, RUNE, TENOKE, OnlineFix, ALI213, CreamAPI and SmokeAPI v4 / Smoke v5.
+- Packages Achievement Watcher schemas into `steam_misc/extra_acw/extra_acw.zip`.
+- Supports Windows, Linux and macOS Python environments with cross-platform path handling.
+
+## How it works
+
+```mermaid
+flowchart TD
+    CLI["CLI switches + App IDs"] --> PARSE["Parse options<br/>output root, preset and feature switches"]
+    PARSE --> AUTH["Authenticate to Steam<br/>interactive, my_login.txt, env vars, token cache or -anon"]
+    AUTH --> FETCH["Fetch Steam metadata<br/>product info, depots, DLC, branches, languages, UGC, stats schema, controller configs, inventory"]
+    FETCH --> BASE["Copy preset chain<br/>_DEFAULT/0 → selected preset → optional _DEFAULT/appid"]
+    BASE --> SETTINGS["Build steam_settings/<br/>configs.*.ini, achievements.json, stats.json, items.json, controller/, depots.txt, branches.json"]
+    FETCH --> MEDIA["Download optional media<br/>artwork, screenshots, videos, SCX images"]
+    FETCH --> EXTRA["Generate extra configs<br/>CODEX, RUNE, TENOKE, OnlineFix, ALI213, CreamAPI, SmokeAPI/Smoke"]
+    FETCH --> ACW["Generate Achievement Watcher schemas<br/>steam_misc/extra_acw/extra_acw.zip"]
+    SETTINGS --> OUT["_OUTPUT/&lt;appid&gt;/"]
+    MEDIA --> OUT
+    EXTRA --> OUT
+    ACW --> OUT
+```
+
+The generator never invents a minimal config from scratch: it starts with the repository's complete commented preset templates, then updates or adds only the app-specific data.
+
+## Key differences from upstream
+
+| Area | Upstream `Detanup01/gbe_fork_tools` | This fork |
+| --- | --- | --- |
+| Config generation | Writes config files from hard-coded fragments. | Copies complete `_DEFAULT/0` and `_DEFAULT/1` presets, supports `-def1`…`-def5`, and allows per-app overrides through `_DEFAULT/<appid>`. |
+| Extra emulator configs | CODEX INI and Achievement Watcher output. | Adds CODEX API-only/SteamClient profiles, RUNE Regular/Steakclient/Steamclient profiles, TENOKE, OnlineFix, ALI213, CreamAPI, SmokeAPI v4, Smoke v5 and `-emu_all`. |
+| Steam authentication/connectivity | Default TCP CM transport. | WebSocket CM transport on port 443 with retry handling for `EResult.Fail`, token persistence (`-tok`) and clearer errors. |
+| Cross-platform paths | Contains Windows-oriented path fragments. | Shared `join_path()` normalization, `os.sep`-safe joins, Linux/Darwin path handling and username redaction that tolerates missing `USER`/`USERNAME`. |
+| Cloud saves | Basic `cloud_dirs` handling. | Preserves UFS directory order, deduplicates paths, fixes empty `dirN=` removal and handles `GameInstall` correctly while emitting both Windows and Linux sections. |
+| Config encoding/correctness | Minimal fragments and some non-ASCII metadata issues. | Seeds comments and defaults from presets, updates with ConfigObj, preserves UTF-8 across INI/JSON/TXT, fixes DLC placeholders and normalizes achievement metadata fields. |
+| Reliability and media | Basic connectivity/download handling. | HTTPS + DNS fallback checks, threaded downloads with retries, artwork/screenshot/video/SCX collection and Achievement Watcher packaging. |
+| App ID discovery | App IDs are supplied manually. | Adds `-find`, Google/Bing fallback search and the Windows `appid_finder` AutoIt helper. |
+| Packaging and docs | Basic scripts and brief usage notes. | Preset folders, Windows `.cfg`/`.exe` launchers, `bat/` profiles, packaging scripts, workflows, helper tools and detailed documentation. |
+
+## Emulator and DLC-unlocker generator matrix
+
+All outputs are placed below `steam_misc/extra_crk/` inside the app output folder.
+
+| Generator | Module | Switches | Output path | Type / notes |
+| --- | --- | --- | --- | --- |
+| CODEX | `external_components/cdx_gen.py` | `-cdx`, `-cdx_sc`, `-cdx_all` | `CODEX/steam_emu.ini`, `CODEX/SteamClient/steam_emu.ini` | Offline emulator; ASCII logo, `[Crack]` entries, optional interface versions. API-only includes `[AchievementIcons]`, `[HTTP]`, `[Avatar]`. |
+| RUNE | `external_components/rne_gen.py` | `-rne`, `-rne_steak`, `-rne_sc`, `-rne_all` | `RUNE/steam_emu.ini`, `RUNE/Steakclient/steak_emu.ini`, `RUNE/SteamClient/steam_emu.ini` | Offline emulator; ASCII logo, `[Crack]` entries. Profiles share settings and differ in output filename/path. |
+| TENOKE | `external_components/tnk_gen.py` | `-tenoke` / `-tnk` | `TENOKE/tenoke.ini` | Offline config with DLC list, localized achievement names/descriptions, account/country and overlay fields. |
+| OnlineFix | `external_components/onlinefix_gen.py` | `-onlinefix` / `-onfix` | `OnlineFix/OnlineFix.ini` | Online fix + emulation config; DLC/achievement mapping. `[Hashes]` omitted unless supplied explicitly. |
+| ALI213 | `external_components/ali213_gen.py` | `-ali213` | `ALI213/SteamConfig.ini` | Offline emulator; DLC list plus network, redirect and Steam-stub options. |
+| CreamAPI | `external_components/creamapi_gen.py` | `-creamapi` / `-cream` | `CreamAPI/cream_api.ini` | DLC unlocker proxy; requires original Steam API and legitimate Steam. |
+| SmokeAPI v4 | `external_components/smoke_gen.py` | `-smokeapi` | `SmokeAPI/SmokeAPI.config.json` | Legacy DLC/inventory unlocker (JSON schema v4); requires original Steam API. |
+| Smoke v5 | `external_components/smoke_gen.py` | `-smoke` / `-smoke_v5` | `Smoke/smoke.config.zon` | Active Smoke replacement (ZON format); requires original Steam API. |
+| All generators | — | `-emu_all` | All of the above | Generates all CODEX/RUNE profiles, TENOKE, OnlineFix, ALI213, CreamAPI, SmokeAPI v4 and Smoke v5. |
+
+> CreamAPI and SmokeAPI/Smoke are DLC/inventory unlocker proxies that require the game's original Steam API and a legitimate Steam setup. They are not standalone offline emulators like Goldberg, CODEX, RUNE or TENOKE.
 
 ## Requirements
 
@@ -98,6 +159,13 @@ Generated configs start from complete commented templates instead of minimal fra
 - `_DEFAULT/<appid>` — optional per-app override copied last if the folder exists.
 
 Folders are copied in the order `0` → selected preset → `<appid>`, so later files override earlier ones.
+
+```mermaid
+flowchart LR
+    BASE["_DEFAULT/0<br/>shared base + helper tools"] --> PRESET["_DEFAULT/1…5<br/>complete preset (default: 1)"]
+    PRESET --> APP["_DEFAULT/&lt;appid&gt;<br/>optional per-app override"]
+    APP --> OUT["_OUTPUT/&lt;appid&gt;/"]
+```
 
 The bundled default preset includes:
 
