@@ -21,18 +21,67 @@ An actively maintained fork of [Detanup01/gbe_fork_tools](https://github.com/Det
 ## How it works
 
 ```mermaid
-flowchart LR
-    CLI["CLI switches<br/>+ App IDs"] --> AUTH["Steam authentication<br/>my_login.txt, env vars, token cache or -anon"]
-    AUTH --> DATA["Fetch Steam metadata<br/>apps, depots, DLC, branches, stats, UGC, inventory, controller configs"]
-    DATA --> PRESET["Copy preset chain<br/>_DEFAULT/0 → selected preset → optional _DEFAULT/appid"]
-    PRESET --> SETTINGS["Build steam_settings<br/>configs.*.ini, achievements.json, stats.json, items, controller/"]
-    DATA --> MEDIA["Download media<br/>artwork, screenshots, videos, Steam Card Exchange"]
-    DATA --> EMU["Generate extra configs<br/>CODEX, RUNE, TENOKE, OnlineFix, ALI213, CreamAPI, SmokeAPI/Smoke"]
-    DATA --> ACW["Package Achievement Watcher<br/>extra_acw.zip"]
-    SETTINGS --> OUT["_OUTPUT/&lt;appid&gt;/"]
-    MEDIA --> OUT
-    EMU --> OUT
+flowchart TB
+    subgraph INPUT [1. Input and authentication]
+        CLI["generate_emu_config<br/>switches + App IDs"] --> PARSE["Parse arguments<br/>output mode, preset, skip flags, feature switches"]
+        PARSE --> AUTH{"Credentials source?"}
+        AUTH -->|"my_login.txt / env vars / saved token"| LOGIN["Steam WebSocket CM login<br/>port 443, retries on EResult.Fail"]
+        AUTH -->|"-anon"| ANON["Anonymous session<br/>limited Steam data"]
+    end
+
+    subgraph DATA [2. Steam metadata and media lookup]
+        PRODUCT["App details<br/>name, icon/logo, launch config, UFS, cloud dirs"]
+        DEPOTS["Depots and branches<br/>DLC names, build ID, supported languages"]
+        STATS["Achievement schema and stats<br/>achievement image names"]
+        UGC["Controller VDF configs<br/>inventory items"]
+        MEDIA["Media catalogue<br/>artwork, screenshots, videos, SCX"]
+    end
+
+    subgraph BUILD [3. Config assembly and optional outputs]
+        PRESET["Copy preset chain<br/>_DEFAULT/0 → selected preset → optional _DEFAULT/&lt;appid&gt;"]
+        SETTINGS["Write steam_settings/<br/>configs.*.ini, achievements.json, stats.json, items.json, controller/, depots.txt, branches.json"]
+        EXTRA["Optional emulator configs<br/>CODEX, RUNE, TENOKE, OnlineFix, ALI213, CreamAPI, SmokeAPI/Smoke"]
+        DOWNLOADS["Optional media downloads<br/>-img, -scr, -vids_low/-vids_max, -scx"]
+        ACW["Optional Achievement Watcher archive<br/>-acw"]
+    end
+
+    subgraph RESULT [4. Output package]
+        OUT["_OUTPUT/&lt;appid&gt;/<br/>steam_settings/ + steam_misc/"]
+    end
+
+    LOGIN --> PRODUCT
+    LOGIN --> DEPOTS
+    LOGIN --> STATS
+    LOGIN --> UGC
+    LOGIN --> MEDIA
+    ANON -.->|"limited"| PRODUCT
+    ANON -.->|"limited"| DEPOTS
+    PRODUCT --> PRESET
+    PRESET --> SETTINGS
+    DEPOTS --> SETTINGS
+    STATS --> SETTINGS
+    UGC --> SETTINGS
+    PRODUCT --> EXTRA
+    DEPOTS --> EXTRA
+    STATS --> EXTRA
+    MEDIA --> DOWNLOADS
+    STATS --> ACW
+    PARSE -.->|"-cdx / -rne / -tenoke / -onlinefix / -emu_all"| EXTRA
+    PARSE -.->|"-img / -scr / -vids / -scx"| DOWNLOADS
+    PARSE -.->|"-acw"| ACW
+    SETTINGS --> OUT
+    EXTRA --> OUT
+    DOWNLOADS --> OUT
     ACW --> OUT
+
+    classDef input fill:#e3f2fd,stroke:#1565c0,color:#0d47a1;
+    classDef data fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20;
+    classDef build fill:#fff3e0,stroke:#ef6c00,color:#e65100;
+    classDef out fill:#f3e5f5,stroke:#6a1b9a,color:#4a148c;
+    class CLI,PARSE,AUTH,LOGIN,ANON input;
+    class PRODUCT,DEPOTS,STATS,UGC,MEDIA data;
+    class PRESET,SETTINGS,EXTRA,DOWNLOADS,ACW build;
+    class OUT out;
 ```
 
 At a high level, `generate_emu_config`:
