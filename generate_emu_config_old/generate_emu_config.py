@@ -1,6 +1,7 @@
 from external_components import (
     ach_watcher_gen, cdx_gen, rne_gen, app_images, app_details, safe_name, scx_gen, pcgw_page, top_own, cloud_dirs
 )
+from external_components.path_utils import join_path
 from stats_schema_achievement_gen import achievements_gen
 from controller_config_generator import parse_controller_vdf
 from steam.client import SteamClient
@@ -1528,7 +1529,7 @@ def main():
                             
                         if (("default" in enabled_branches) or ("public" in enabled_branches)): # download only 'default' and 'public' branches to avoid multiple configs for same controller type
                             print(f'[ ] __ downloading config, file id = {id}, controller type = {controller_type}') # first noticed for Elden Ring, two 'controller_ps4' vdf configs are downloaded, but only one of them is converted to action sets
-                            out_vdf = download_published_file(client, int(id), os.path.join(backup_dir, 'controller\\' + f'{controller_type}' + '_' + f'{id}')) 
+                            out_vdf = download_published_file(client, int(id), join_path(backup_dir, 'controller\\' + f'{controller_type}' + '_' + f'{id}'))
 
                         if out_vdf is not None:
                             if (controller_type in ["controller_xbox360", "controller_xboxone"] and (("default" in enabled_branches) or ("public" in enabled_branches))):
@@ -1536,18 +1537,18 @@ def main():
                                 #print(f"[ ] __ controller type '{controller_type}' is supported ... converting .vdf to action sets")
                                 if config_generated == 0:
                                     print(f"[ ] __ parsing '{controller_type}' vdf - supported, can be used with emu")
-                                    parse_controller_vdf.generate_controller_config(out_vdf.decode('utf-8'), os.path.join(os.path.join(backup_dir, 'controller\\' + f'{controller_type}' + '_' + f'{id}'), "action_set"))
+                                    parse_controller_vdf.generate_controller_config(out_vdf.decode('utf-8'), join_path(join_path(backup_dir, 'controller\\' + f'{controller_type}' + '_' + f'{id}'), "action_set"))
 
                                     # delete txt files in .\steam_settings\controller folder
                                     for txt_file in os.listdir(os.path.join(emu_settings_dir, "controller")):
                                         if not txt_file.endswith(".txt"):
                                             continue
                                         os.remove(os.path.join(os.path.join(emu_settings_dir, "controller"), txt_file))
-                                    shutil.copytree(os.path.join(os.path.join(backup_dir, 'controller\\' + f'{controller_type}' + '_' + f'{id}'), "action_set"), os.path.join(emu_settings_dir, "controller"), dirs_exist_ok=True)
+                                    shutil.copytree(join_path(join_path(backup_dir, 'controller\\' + f'{controller_type}' + '_' + f'{id}'), "action_set"), join_path(emu_settings_dir, "controller"), dirs_exist_ok=True)
                                     config_generated = 1
                                 else:
                                     print(f"[ ] __ parsing '{controller_type}' vdf - supported, can be used with emu")
-                                    parse_controller_vdf.generate_controller_config(out_vdf.decode('utf-8'), os.path.join(os.path.join(backup_dir, 'controller\\' + f'{controller_type}' + '_' + f'{id}'), "action_set"))
+                                    parse_controller_vdf.generate_controller_config(out_vdf.decode('utf-8'), join_path(join_path(backup_dir, 'controller\\' + f'{controller_type}' + '_' + f'{id}'), "action_set"))
 
                                     if controller_type in ["controller_xboxone"]: # always use xboxone config if present
                                         # delete txt files in .\steam_settings\controller folder
@@ -1555,14 +1556,14 @@ def main():
                                             if not txt_file.endswith(".txt"):
                                                 continue
                                             os.remove(os.path.join(os.path.join(emu_settings_dir, "controller"), txt_file))
-                                        shutil.copytree(os.path.join(os.path.join(backup_dir, 'controller\\' + f'{controller_type}' + '_' + f'{id}'), "action_set"), os.path.join(emu_settings_dir, "controller"), dirs_exist_ok=True)
+                                        shutil.copytree(join_path(join_path(backup_dir, 'controller\\' + f'{controller_type}' + '_' + f'{id}'), "action_set"), join_path(emu_settings_dir, "controller"), dirs_exist_ok=True)
                                         #config_generated = 1
 
                             elif (controller_type in ["controller_ps4", "controller_ps5", "controller_steamcontroller_gordon", "controller_neptune", "controller_switch_pro"] and (("default" in enabled_branches) or ("public" in enabled_branches))):
                                 config_found=1
                                 #print(f"[ ] __ controller type '{controller_type}' is not supported ... converting .vdf to action sets")
                                 print(f"[ ] __ parsing '{controller_type}' vdf - not supported, backup purposes only")
-                                parse_controller_vdf.generate_controller_config(out_vdf.decode('utf-8'), os.path.join(os.path.join(backup_dir, 'controller\\' + f'{controller_type}' + '_' + f'{id}'), "action_set"))
+                                parse_controller_vdf.generate_controller_config(out_vdf.decode('utf-8'), join_path(join_path(backup_dir, 'controller\\' + f'{controller_type}' + '_' + f'{id}'), "action_set"))
             
             if not SKIP_CONTROLLER and "steamcontrollertouchconfigdetails" in game_info["config"]:
                 controller_details = game_info["config"]["steamcontrollertouchconfigdetails"]
@@ -1586,21 +1587,21 @@ def main():
 
                         if (("default" in enabled_branches) or ("public" in enabled_branches)): # download only 'default' and 'public' branches to avoid multiple configs for same controller type
                             print(f'[ ] __ downloading config, file id = {id}, controller type = {controller_type}') # first noticed for Elden Ring, two 'controller_ps4' vdf configs are downloaded, but only one of them is converted to action sets
-                            out_vdf = download_published_file(client, int(id), os.path.join(backup_dir, 'controller\\' + f'{controller_type}' + '_' + f'{id}')) 
+                            out_vdf = download_published_file(client, int(id), join_path(backup_dir, 'controller\\' + f'{controller_type}' + '_' + f'{id}'))
                             
                         if out_vdf is not None:
                             if (controller_type in ["controller_mobile_touch"] and (("default" in enabled_branches) or ("public" in enabled_branches))):
                                 config_found = 1
                                 #print(f"[ ] __ controller type '{controller_type}' is not supported ... converting .vdf to action sets")
                                 print(f"[ ] __ parsing '{controller_type}' vdf - not supported, backup purposes only")
-                                parse_controller_vdf.generate_controller_config(out_vdf.decode('utf-8'), os.path.join(os.path.join(backup_dir, 'controller\\' + f'{controller_type}' + '_' + f'{id}'), "action_set"))
+                                parse_controller_vdf.generate_controller_config(out_vdf.decode('utf-8'), join_path(join_path(backup_dir, 'controller\\' + f'{controller_type}' + '_' + f'{id}'), "action_set"))
 
             ''' # NOTE zip the parent 'app_backup' folder instead of only the child 'controller' folder
             if config_found:
                 shutil.make_archive(os.path.join(backup_dir, 'controller'), 'zip', os.path.join(backup_dir, 'controller')) # first argument is the name of the zip file
                 shutil.rmtree(os.path.join(backup_dir, 'controller'))
                 os.makedirs(os.path.join(backup_dir, 'controller'))
-                shutil.move(os.path.join(backup_dir, 'controller.zip'), os.path.join(backup_dir, 'controller\\controller.zip'))
+                shutil.move(join_path(backup_dir, 'controller.zip'), join_path(backup_dir, 'controller\\controller.zip'))
             '''
 
             if config_found == 0:
@@ -1808,8 +1809,8 @@ def main():
 
         ''' # NOTE proof of concept code to get a string between two substrings in a file, e.g. get metacritic link for app from app_details.json
         app_metacritic = []
-        if os.path.isfile(os.path.join(base_out_dir, 'steam_misc\\app_info\\app_details.json')):
-            with open(os.path.join(base_out_dir, 'steam_misc\\app_info\\app_details.json'), 'r', encoding='utf-8') as app_det:
+        if os.path.isfile(join_path(base_out_dir, 'steam_misc\\app_info\\app_details.json')):
+            with open(join_path(base_out_dir, 'steam_misc\\app_info\\app_details.json'), 'r', encoding='utf-8') as app_det:
                 app_det_line = app_det.readlines()
             for line in app_det_line:
                 if '"url": "https://www.metacritic' in line:

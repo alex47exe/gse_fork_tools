@@ -2,6 +2,7 @@ import os
 from steam_id_converter.SteamID import (
     SteamID
 )
+from external_components.path_utils import join_path
 
 __rune_ini = r'''###
 ###                                                                \    /  
@@ -128,10 +129,10 @@ def generate_rne_ini(
     dlc: list[tuple[int, str]],
     achs: list[dict]) -> None:
 
-    if not os.path.exists(os.path.join(base_out_dir, "steam_misc\\extra_crk\\RUNE")):
-        os.makedirs(os.path.join(base_out_dir, "steam_misc\\extra_crk\\RUNE"))
+    if not os.path.exists(join_path(base_out_dir, "steam_misc\\extra_crk\\RUNE")):
+        os.makedirs(join_path(base_out_dir, "steam_misc\\extra_crk\\RUNE"))
 
-    rune_ini_path = os.path.join(base_out_dir, "steam_misc\\extra_crk\\RUNE\\steam_emu.ini")
+    rune_ini_path = join_path(base_out_dir, "steam_misc\\extra_crk\\RUNE\\steam_emu.ini")
     print(f"[ ] Generating RUNE config --- writing <OUT_DIR>\\steam_misc\\extra_crk\\RUNE\\steam_emu.ini")
     print(f"[ ] __ if to be used, make sure it has the correct interface versions")
 

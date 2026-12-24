@@ -12,6 +12,7 @@ import urllib.parse
 from external_components import (
     safe_name
 )
+from external_components.path_utils import join_path
 
 def __downloader_thread(q : queue.Queue[tuple[str, str]]):
     while True:
@@ -56,7 +57,7 @@ def __download_screenshots(base_out_dir : str, appid : int, app_details : dict )
     else:
         print(f"[ ] Found {screenshot_number} app screenshot --- downloading...")
     
-    screenshots_out_dir = os.path.join(base_out_dir, "steam_misc\\app_screens")
+    screenshots_out_dir = join_path(base_out_dir, "steam_misc\\app_screens")
     thumbnails_out_dir = os.path.join(screenshots_out_dir, "thumbs")
 
     if not os.path.exists(screenshots_out_dir):
@@ -117,7 +118,7 @@ def __download_videos(base_out_dir : str, appid : int, app_details : dict, downl
         print(f'[?] No app videos found - nothing downloaded')
         return
     
-    videos_out_dir = os.path.join(base_out_dir, "steam_misc\\app_videos")
+    videos_out_dir = join_path(base_out_dir, "steam_misc\\app_videos")
 
     video_number = len(videos)
     if video_number > 1:
@@ -294,7 +295,7 @@ def __download_videos(base_out_dir : str, appid : int, app_details : dict, downl
 
         if thumb_url and prefered_vid:
             response = requests.get(thumb_url, stream=True)
-            with open(os.path.join(videos_out_dir, "thumbs\\", prefered_vid[1].replace(' _low_res', '').replace(' _max_res', '').strip("." + ext) + " _ small.jpg"),'wb') as thumb_file:
+            with open(join_path(videos_out_dir, "thumbs\\", prefered_vid[1].replace(' _low_res', '').replace(' _max_res', '').strip("." + ext) + " _ small.jpg"),'wb') as thumb_file:
                 thumb_file.write(response.content)
         
         ''' # NOTE if enabled, only first found video is downloaded
@@ -352,21 +353,21 @@ def download_app_details(
     if download_screenshots:
         __download_screenshots(base_out_dir, appid, app_details)
 
-        if os.path.isdir(os.path.join(base_out_dir, 'steam_misc\\app_screens\\thumbs')):
-            if os.listdir(os.path.join(base_out_dir, 'steam_misc\\app_screens\\thumbs')): # zip 'thumbs' folder only if not empty
-                shutil.make_archive(os.path.join(base_out_dir, 'steam_misc\\app_screens\\thumbs'), 'zip', os.path.join(base_out_dir, 'steam_misc\\app_screens\\thumbs')) # first argument is the name of the zip file
-                shutil.rmtree(os.path.join(base_out_dir, 'steam_misc\\app_screens\\thumbs'))
-                os.makedirs(os.path.join(base_out_dir, 'steam_misc\\app_screens\\thumbs'))
-                shutil.move(os.path.join(base_out_dir, 'steam_misc\\app_screens\\thumbs.zip'), os.path.join(base_out_dir, 'steam_misc\\app_screens\\thumbs\\thumbs.zip'))
+        if os.path.isdir(join_path(base_out_dir, 'steam_misc\\app_screens\\thumbs')):
+            if os.listdir(join_path(base_out_dir, 'steam_misc\\app_screens\\thumbs')): # zip 'thumbs' folder only if not empty
+                shutil.make_archive(join_path(base_out_dir, 'steam_misc\\app_screens\\thumbs'), 'zip', join_path(base_out_dir, 'steam_misc\\app_screens\\thumbs')) # first argument is the name of the zip file
+                shutil.rmtree(join_path(base_out_dir, 'steam_misc\\app_screens\\thumbs'))
+                os.makedirs(join_path(base_out_dir, 'steam_misc\\app_screens\\thumbs'))
+                shutil.move(join_path(base_out_dir, 'steam_misc\\app_screens\\thumbs.zip'), join_path(base_out_dir, 'steam_misc\\app_screens\\thumbs\\thumbs.zip'))
 
     if download_vids:
         __download_videos(base_out_dir, appid, app_details, downl_low, downl_max)
 
         # NOTE some video thumbnails don't get numbered properly - no idea why that happens, as they should have the same number and name as the video... better to disable it now
-        if os.path.isdir(os.path.join(base_out_dir, 'steam_misc\\app_videos\\thumbs')):
-            if os.listdir(os.path.join(base_out_dir, 'steam_misc\\app_videos\\thumbs')): # zip 'thumbs' folder only if not empty
-                shutil.make_archive(os.path.join(base_out_dir, 'steam_misc\\app_videos\\thumbs'), 'zip', os.path.join(base_out_dir, 'steam_misc\\app_videos\\thumbs')) # first argument is the name of the zip file
-                shutil.rmtree(os.path.join(base_out_dir, 'steam_misc\\app_videos\\thumbs'))
-                os.makedirs(os.path.join(base_out_dir, 'steam_misc\\app_videos\\thumbs'))
-                shutil.move(os.path.join(base_out_dir, 'steam_misc\\app_videos\\thumbs.zip'), os.path.join(base_out_dir, 'steam_misc\\app_videos\\thumbs\\thumbs.zip'))
+        if os.path.isdir(join_path(base_out_dir, 'steam_misc\\app_videos\\thumbs')):
+            if os.listdir(join_path(base_out_dir, 'steam_misc\\app_videos\\thumbs')): # zip 'thumbs' folder only if not empty
+                shutil.make_archive(join_path(base_out_dir, 'steam_misc\\app_videos\\thumbs'), 'zip', join_path(base_out_dir, 'steam_misc\\app_videos\\thumbs')) # first argument is the name of the zip file
+                shutil.rmtree(join_path(base_out_dir, 'steam_misc\\app_videos\\thumbs'))
+                os.makedirs(join_path(base_out_dir, 'steam_misc\\app_videos\\thumbs'))
+                shutil.move(join_path(base_out_dir, 'steam_misc\\app_videos\\thumbs.zip'), join_path(base_out_dir, 'steam_misc\\app_videos\\thumbs\\thumbs.zip'))
         
