@@ -1,8 +1,19 @@
+import hashlib
 import os
+from typing import Iterable, Optional
 from steam_id_converter.SteamID import (
     SteamID
 )
 from external_components.path_utils import join_path
+
+
+def _crack_hash(filename: str) -> str:
+    return hashlib.md5(filename.encode("utf-8")).hexdigest()[:16]
+
+
+def _crack_entries(emulator: str, filenames: Iterable[str]) -> list[str]:
+    emulator_hash = _crack_hash(emulator)
+    return [f"{_crack_hash(filename)}={emulator_hash}" for filename in filenames]
 
 __rune_ini = r'''###
 ###                                                                \    /  
@@ -54,6 +65,8 @@ Overlays=1
 ### Set Steam connection to offline mode
 ###
 Offline=0
+###
+SelfProtect=0
 ###
 BlockConnection=0
 ###
@@ -116,9 +129,32 @@ DLCUnlockall=0
 ###
 
 [Crack]
-7f508eddb6d6c0b1=3681a9beddbae875
+{rne_crack_list}
 
 '''
+
+__RUNE_CRACK_FILES = (
+    "steam_emu.ini",
+    "steam_api.rne",
+    "steam_api64.rne",
+    "steam_api.cdx",
+    "steam_api64.cdx",
+)
+
+def _normalize_rune_profile(profile: str) -> str:
+    normalized = (profile or "regular").strip().lower().replace("-", "_")
+    aliases = {
+        "regular": "regular",
+        "steakclient": "steakclient",
+        "steak_client": "steakclient",
+        "steak": "steakclient",
+        "steamclient": "steamclient",
+        "steam_client": "steamclient",
+        "sc": "steamclient",
+    }
+    if normalized not in aliases:
+        raise ValueError(f"Unknown RUNE profile: {profile}")
+    return aliases[normalized]
 
 def generate_rne_ini(
     base_out_dir : str,
@@ -127,13 +163,27 @@ def generate_rne_ini(
     username: str,
     language: str,
     dlc: list[tuple[int, str]],
-    achs: list[dict]) -> None:
+    achs: list[dict],
+    crack_files: Optional[Iterable[str]] = None,
+    profile: str = "regular") -> None:
 
-    if not os.path.exists(join_path(base_out_dir, "steam_misc\\extra_crk\\RUNE")):
-        os.makedirs(join_path(base_out_dir, "steam_misc\\extra_crk\\RUNE"))
+    profile = _normalize_rune_profile(profile)
+    if profile == "regular":
+        out_rel = ("steam_misc", "extra_crk", "RUNE", "steam_emu.ini")
+        profile_label = "RUNE regular"
+    elif profile == "steakclient":
+        out_rel = ("steam_misc", "extra_crk", "RUNE", "Steakclient", "steak_emu.ini")
+        profile_label = "RUNE Steakclient"
+    else:
+        out_rel = ("steam_misc", "extra_crk", "RUNE", "SteamClient", "steam_emu.ini")
+        profile_label = "RUNE Steamclient"
 
-    rune_ini_path = join_path(base_out_dir, "steam_misc\\extra_crk\\RUNE\\steam_emu.ini")
-    print(f"[ ] Generating RUNE config --- writing <OUT_DIR>\\steam_misc\\extra_crk\\RUNE\\steam_emu.ini")
+    rune_ini_path = join_path(base_out_dir, *out_rel)
+    out_dir = os.path.dirname(rune_ini_path)
+    if not os.path.exists(out_dir):
+        os.makedirs(out_dir)
+
+    print(f"[ ] Generating {profile_label} config --- writing {os.path.join('<OUT_DIR>', *out_rel)}")
     print(f"[ ] __ if to be used, make sure it has the correct interface versions")
 
     dlc_list = [f"{d[0]}={d[1]}" for d in dlc]
@@ -159,6 +209,8 @@ def generate_rne_ini(
         achs_list.append(f'{ach["name"]} Unachieved={icon_gray}') # locked
 
     steam_id = SteamID(accountid)
+    if crack_files is None:
+        crack_files = __RUNE_CRACK_FILES
 
     formatted_ini = __rune_ini.format(
         rne_id = appid,
@@ -166,7 +218,8 @@ def generate_rne_ini(
         rne_accountid = steam_id.get_steam32_id(),
         rne_language = language,
         rne_dlc_list = "\n".join(dlc_list),
-        rne_ach_list = "\n".join(achs_list)
+        rne_ach_list = "\n".join(achs_list),
+        rne_crack_list = "\n".join(_crack_entries("RUNE", crack_files))
     )
     
     with open(rune_ini_path, "wt", encoding='utf-8') as f:

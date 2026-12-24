@@ -8,7 +8,7 @@ Improved fork of [Detanup01/gbe_fork_tools](https://github.com/Detanup01/gbe_for
 
 - [generate_emu_config_old/](./generate_emu_config_old) — the main CLI tool, presets, helper components and build scripts.
 - [generate_emu_config_old/_DEFAULT/](./generate_emu_config_old/_DEFAULT) — preset folders copied into every generated config (`0` = shared base, `1` = default complete preset).
-- [generate_emu_config_old/external_components/](./generate_emu_config_old/external_components) — achievement/stat, controller, image, cloud-save, CODEX/RUNE, SCX and other helper modules.
+- [generate_emu_config_old/external_components/](./generate_emu_config_old/external_components) — achievement/stat, controller, image, cloud-save, CODEX/RUNE/TENOKE, OnlineFix/ALI213/CreamAPI/Smoke, SCX and other helper modules.
 - [generate_emu_config_old/controller_config_generator/](./generate_emu_config_old/controller_config_generator) — standalone `parse_controller_vdf` VDF-to-action-sets tool.
 - [generate_emu_config_old/stats_schema_achievement_gen/](./generate_emu_config_old/stats_schema_achievement_gen) — standalone `parse_achievements_schema` utility.
 - [generate_emu_config_old/appid_finder/](./generate_emu_config_old/appid_finder) — Windows AutoIt helper for finding an app ID from a game folder name.
@@ -22,7 +22,7 @@ Improved fork of [Detanup01/gbe_fork_tools](https://github.com/Detanup01/gbe_for
 | Area | Upstream `Detanup01/gbe_fork_tools` | This fork |
 | --- | --- | --- |
 | Config presets | Generates config files from hard-coded fragments in the script. | Ships complete, commented presets in `_DEFAULT/0` (shared base) and `_DEFAULT/1` (default complete preset). Supports `-def1` through `-def5`, plus per-app overrides in `_DEFAULT/<appid>`. |
-| Extra generators | CODEX INI and Achievement Watcher output. | Adds RUNE INI (`-rne`), Steam Card Exchange market images (`-scx`), low/max video quality (`-vids_low` / `-vids_max`), common artwork (`-img`), screenshots and thumbnails (`-scr`), and Achievement Watcher packaging (`-acw`). |
+| Extra generators | CODEX INI and Achievement Watcher output. | Adds CODEX API-only and SteamClient profiles (`-cdx`, `-cdx_sc`, `-cdx_all`), RUNE Regular/Steakclient/Steamclient profiles (`-rne`, `-rne_steak`, `-rne_sc`, `-rne_all`), TENOKE `tenoke.ini` generation (`-tenoke` / `-tnk`), OnlineFix (`-onlinefix`), ALI213 (`-ali213`), CreamAPI (`-creamapi`), SmokeAPI v4/Smoke v5 (`-smokeapi`, `-smoke`, `-smoke_all`), `-emu_all`, Steam Card Exchange market images (`-scx`), low/max video quality (`-vids_low` / `-vids_max`), common artwork (`-img`), screenshots and thumbnails (`-scr`), and Achievement Watcher packaging (`-acw`). |
 | App ID discovery | App IDs are passed manually. | Adds `-find` app ID search, Google/Bing fallback scraper and Windows `appid_finder` AutoIt helper. |
 | Steam connectivity | Connects with the default TCP CM transport. | Uses WebSocket CM transport on port 443 and retries `EResult.Fail` timeouts (up to 5 attempts) with a clear error message — required for current Steam authentication behavior. |
 | Cloud saves | Basic `cloud_dirs` support. | Preserves UFS directory order, deduplicates paths, fixes empty `dirN=` removal, and handles `GameInstall` correctly; still emits both Windows and Linux cloud-save sections. |
@@ -49,7 +49,7 @@ Some switch names changed in this fork:
 | `-de`, `-cve` | Customize the `_DEFAULT` preset folders and use `-def1`…`-def5` |
 
 Unchanged switches: `-cdx`, `-anon`, `-name`, `-skip_ach`, `-skip_con`, `-skip_inv`.  
-New switches: `-rne`, `-scx`, `-find`, `-def2`…`-def5`, `-rel_out`, `-rel_raw`.
+New switches: `-cdx_sc`, `-cdx_all`, `-rne`, `-rne_steak`, `-rne_sc`, `-rne_all`, `-tenoke` / `-tnk`, `-onlinefix`, `-ali213`, `-creamapi`, `-smokeapi`, `-smoke`, `-smoke_all`, `-emu_all`, `-scx`, `-find`, `-def2`…`-def5`, `-rel_out`, `-rel_raw`.
 
 ## Requirements
 
@@ -64,7 +64,7 @@ From `generate_emu_config_old/` after installing requirements:
 
 ```bash
 python generate_emu_config.py 480
-python generate_emu_config.py -img -scr -vids_max -scx -cdx -rne -acw -clr 421050 480
+python generate_emu_config.py -img -scr -vids_max -scx -emu_all -acw -clr 421050 480
 ```
 
 Run with no arguments to print the full switch list:
@@ -77,6 +77,7 @@ See [generate_emu_config_old/README.md](./generate_emu_config_old/README.md) for
 - authentication via `my_login.txt`, environment variables and `-tok`
 - `top_owners_ids.txt` / `top_owners_ids.html` usage
 - all switches, presets and output folders
+- generated config defaults and interface-override behavior
 - build instructions for Windows and Linux
 
 ## Building from source

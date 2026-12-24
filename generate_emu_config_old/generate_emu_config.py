@@ -1,5 +1,5 @@
 from external_components import (
-    ach_watcher_gen, cdx_gen, rne_gen, app_images, app_details, safe_name, scx_gen, pcgw_page, top_own, cloud_dirs
+    ach_watcher_gen, cdx_gen, rne_gen, tnk_gen, onlinefix_gen, ali213_gen, creamapi_gen, smoke_gen, app_images, app_details, safe_name, scx_gen, pcgw_page, top_own, cloud_dirs
 )
 from external_components.path_utils import join_path
 from stats_schema_achievement_gen import achievements_gen
@@ -770,6 +770,7 @@ def help():
     print(f"\nUsage: {exe_name} [Switches] appid appid appid ... ")
     print(f" Example: {exe_name} 421050 420 480")
     print(f" Example: {exe_name} -img -scr -vids_max -scx -cdx -rne -acw -clr 421050 480")
+    print(f" Example: {exe_name} -emu_all -acw -clr 421050 480")
     print("\nSwitches:")
     print(" -def1:     use _DEFAULT/1 preset folder for generating the complete game config (default)")
     print("            or you can use -def2, -def3, -def4 or -def5 for other preset folders")    
@@ -778,8 +779,21 @@ def help():
     print(" -vids_low: download low quality videos for each app if they're available")
     print(" -vids_max: download max quality videos for each app if they're available")
     print(" -scx:      download market images for each app: Steam trading cards, badges, backgrounds, etc...")
-    print(" -cdx:      generate .ini file for CODEX Steam emu for each app")
-    print(" -rne:      generate .ini file for RUNE Steam emu for each app")
+    print(" -cdx:      generate .ini for CODEX API-only/classic build")
+    print(" -cdx_sc:   generate .ini for CODEX SteamClient build")
+    print(" -cdx_all:  generate both CODEX configs")
+    print(" -rne:      generate .ini for RUNE regular profile")
+    print(" -rne_steak: generate steak_emu.ini for RUNE Steakclient profile")
+    print(" -rne_sc:   generate .ini for RUNE Steamclient profile")
+    print(" -rne_all:  generate all RUNE profiles")
+    print(" -tenoke:   generate tenoke.ini for TENOKE (alias: -tnk)")
+    print(" -onlinefix: generate OnlineFix.ini for OnlineFix")
+    print(" -ali213:   generate SteamConfig.ini for ALI213")
+    print(" -creamapi: generate cream_api.ini for CreamAPI (DLC unlocker)")
+    print(" -smokeapi: generate SmokeAPI.config.json for SmokeAPI v4 (DLC unlocker)")
+    print(" -smoke:    generate smoke.config.zon for Smoke v5 (DLC unlocker)")
+    print(" -smoke_all: generate both SmokeAPI v4 and Smoke v5 configs")
+    print(" -emu_all:  generate all CODEX, RUNE, TENOKE, OnlineFix, ALI213, CreamAPI and Smoke configs")
     print(" -acw:      generate schemas of all possible languages for Achievement Watcher")
     print(" -skip_ach: skip downloading & generating achievements and their images")
     print(" -skip_con: skip downloading & generating controller configuration files (action sets txt files)")
@@ -816,8 +830,13 @@ def main():
     DOWNLOAD_COMMON_IMAGES = False
     DOWNLOAD_SCX = False
     SAVE_APP_NAME = False
-    GENERATE_CODEX_INI = False
-    GENERATE_RUNE_INI = False
+    CODEX_PROFILES : set[str] = set()
+    RUNE_PROFILES : set[str] = set()
+    GENERATE_TENOKE_INI = False
+    GENERATE_ONLINEFIX_INI = False
+    GENERATE_ALI213_INI = False
+    GENERATE_CREAMAPI_INI = False
+    SMOKE_PROFILES : set[str] = set()
     GENERATE_ACHIEVEMENT_WATCHER_SCHEMAS = False
     CLEANUP_BEFORE_GENERATING = False
     ANON_LOGIN = False
@@ -855,9 +874,41 @@ def main():
         elif f'{appid}'.lower() == '-scx':
             DOWNLOAD_SCX = True
         elif f'{appid}'.lower() == '-cdx':
-            GENERATE_CODEX_INI = True
+            CODEX_PROFILES.add("api")
+        elif f'{appid}'.lower() in ('-cdx_sc', '-cdx_steamclient'):
+            CODEX_PROFILES.add("steamclient")
+        elif f'{appid}'.lower() == '-cdx_all':
+            CODEX_PROFILES.update(("api", "steamclient"))
         elif f'{appid}'.lower() == '-rne':
-            GENERATE_RUNE_INI = True
+            RUNE_PROFILES.add("regular")
+        elif f'{appid}'.lower() in ('-rne_steak', '-rne_steakclient'):
+            RUNE_PROFILES.add("steakclient")
+        elif f'{appid}'.lower() in ('-rne_sc', '-rne_steamclient'):
+            RUNE_PROFILES.add("steamclient")
+        elif f'{appid}'.lower() == '-rne_all':
+            RUNE_PROFILES.update(("regular", "steakclient", "steamclient"))
+        elif f'{appid}'.lower() in ('-tenoke', '-tnk'):
+            GENERATE_TENOKE_INI = True
+        elif f'{appid}'.lower() in ('-onlinefix', '-onfix'):
+            GENERATE_ONLINEFIX_INI = True
+        elif f'{appid}'.lower() == '-ali213':
+            GENERATE_ALI213_INI = True
+        elif f'{appid}'.lower() in ('-creamapi', '-cream'):
+            GENERATE_CREAMAPI_INI = True
+        elif f'{appid}'.lower() == '-smokeapi':
+            SMOKE_PROFILES.add("smokeapi")
+        elif f'{appid}'.lower() in ('-smoke', '-smoke_v5'):
+            SMOKE_PROFILES.add("smoke")
+        elif f'{appid}'.lower() == '-smoke_all':
+            SMOKE_PROFILES.update(("smokeapi", "smoke"))
+        elif f'{appid}'.lower() == '-emu_all':
+            CODEX_PROFILES.update(("api", "steamclient"))
+            RUNE_PROFILES.update(("regular", "steakclient", "steamclient"))
+            GENERATE_TENOKE_INI = True
+            GENERATE_ONLINEFIX_INI = True
+            GENERATE_ALI213_INI = True
+            GENERATE_CREAMAPI_INI = True
+            SMOKE_PROFILES.update(("smokeapi", "smoke"))
         elif f'{appid}'.lower() == '-acw':
             GENERATE_ACHIEVEMENT_WATCHER_SCHEMAS = True
         elif f'{appid}'.lower() == '-clr':
@@ -1501,6 +1552,7 @@ def main():
         cfg_user_account_name = cfg_user["user::general"]["account_name"]
         cfg_user_account_steamid = cfg_user["user::general"]["account_steamid"]
         cfg_user_language = cfg_user["user::general"]["language"]
+        cfg_user_ip_country = f'{cfg_user["user::general"].get("ip_country", "US")}'.strip() or "US"
 
         config_found = 0 # needed to show 'No controller configs found...' if value remains 0
         config_generated = 0 # used to avoid overwriting supported config by unsupported one
@@ -1843,25 +1895,71 @@ def main():
                 achievements,
                 icon)
         
-        if GENERATE_CODEX_INI:
-            cdx_gen.generate_cdx_ini(
+        for profile in ("api", "steamclient"):
+            if profile in CODEX_PROFILES:
+                cdx_gen.generate_cdx_ini(
+                    base_out_dir,
+                    appid,
+                    cfg_user_account_steamid,
+                    cfg_user_account_name,
+                    cfg_user_language,
+                    dlc_config_list,
+                    achievements,
+                    profile=profile)
+
+        for profile in ("regular", "steakclient", "steamclient"):
+            if profile in RUNE_PROFILES:
+                rne_gen.generate_rne_ini(
+                    base_out_dir,
+                    appid,
+                    cfg_user_account_steamid,
+                    cfg_user_account_name,
+                    cfg_user_language,
+                    dlc_config_list,
+                    achievements,
+                    profile=profile)
+
+        if GENERATE_TENOKE_INI:
+            tnk_gen.generate_tnk_ini(
                 base_out_dir,
                 appid,
                 cfg_user_account_steamid,
                 cfg_user_account_name,
                 cfg_user_language,
                 dlc_config_list,
-                achievements)
-            
-        if GENERATE_RUNE_INI:
-            rne_gen.generate_rne_ini(
+                achievements,
+                country=cfg_user_ip_country)
+
+        if GENERATE_ONLINEFIX_INI:
+            onlinefix_gen.generate_onlinefix_ini(
                 base_out_dir,
                 appid,
-                cfg_user_account_steamid,
-                cfg_user_account_name,
                 cfg_user_language,
                 dlc_config_list,
                 achievements)
+
+        if GENERATE_ALI213_INI:
+            ali213_gen.generate_ali213_ini(
+                base_out_dir,
+                appid,
+                cfg_user_account_name,
+                cfg_user_language,
+                dlc_config_list)
+
+        if GENERATE_CREAMAPI_INI:
+            creamapi_gen.generate_creamapi_ini(
+                base_out_dir,
+                appid,
+                cfg_user_language,
+                dlc_config_list)
+
+        for profile in ("smokeapi", "smoke"):
+            if profile in SMOKE_PROFILES:
+                smoke_gen.generate_smoke_config(
+                    base_out_dir,
+                    appid,
+                    dlc_config_list,
+                    profile=profile)
             
         if DOWNLOAD_SCX: 
             scx_gen.download_scx(base_out_dir, appid)

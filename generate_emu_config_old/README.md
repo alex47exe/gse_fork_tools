@@ -29,8 +29,11 @@ Examples:
 # minimal config for one app
 generate_emu_config 480
 
-# one app with extra media, market items, CODEX/RUNE configs and Achievement Watcher schemas
-generate_emu_config -img -scr -vids_max -scx -cdx -rne -acw -clr 421050
+# one app with extra media, market items, all emulator configs and Achievement Watcher schemas
+generate_emu_config -img -scr -vids_max -scx -emu_all -acw -clr 421050
+
+# CODEX/RUNE profiles, TENOKE and other emulator/DLC-unlocker configs only
+generate_emu_config -cdx_all -rne_all -tenoke -onlinefix -ali213 -creamapi -smoke_all 421050
 
 # batch generation using the default preset
 generate_emu_config -img -scr -vids_low -scx -acw 421050 480
@@ -60,8 +63,21 @@ generate_emu_config -img -scr -vids_low -scx -acw 421050 480
 | `-vids_low` | Download low-quality app videos when available. |
 | `-vids_max` | Download maximum-quality app videos when available. |
 | `-scx` | Download Steam Card Exchange market images: trading cards, badges, backgrounds, emoticons, stickers, avatars, etc. |
-| `-cdx` | Generate a `steam_emu.ini` for the CODEX Steam emu under `steam_misc/extra_crk/CODEX/`. |
-| `-rne` | Generate a `steam_emu.ini` for the RUNE Steam emu under `steam_misc/extra_crk/RUNE/`. |
+| `-cdx` | Generate the CODEX API-only/classic `steam_emu.ini` under `steam_misc/extra_crk/CODEX/`. |
+| `-cdx_sc` | Generate the CODEX SteamClient `steam_emu.ini` under `steam_misc/extra_crk/CODEX/SteamClient/`. |
+| `-cdx_all` | Generate both CODEX profiles. |
+| `-rne` | Generate the RUNE Regular `steam_emu.ini` under `steam_misc/extra_crk/RUNE/`. |
+| `-rne_steak` | Generate the RUNE Steakclient `steak_emu.ini` under `steam_misc/extra_crk/RUNE/Steakclient/`. |
+| `-rne_sc` | Generate the RUNE Steamclient `steam_emu.ini` under `steam_misc/extra_crk/RUNE/SteamClient/`. |
+| `-rne_all` | Generate all RUNE profiles. |
+| `-tenoke` | Generate TENOKE `tenoke.ini` under `steam_misc/extra_crk/TENOKE/`. Alias: `-tnk`. |
+| `-onlinefix` | Generate OnlineFix `OnlineFix.ini` under `steam_misc/extra_crk/OnlineFix/`. Alias: `-onfix`. |
+| `-ali213` | Generate ALI213 `SteamConfig.ini` under `steam_misc/extra_crk/ALI213/`. |
+| `-creamapi` | Generate CreamAPI `cream_api.ini` under `steam_misc/extra_crk/CreamAPI/`. Alias: `-cream`. |
+| `-smokeapi` | Generate legacy SmokeAPI v4 `SmokeAPI.config.json` under `steam_misc/extra_crk/SmokeAPI/`. |
+| `-smoke` | Generate active Smoke v5 `smoke.config.zon` under `steam_misc/extra_crk/Smoke/`. Alias: `-smoke_v5`. |
+| `-smoke_all` | Generate both SmokeAPI v4 and Smoke v5 configs. |
+| `-emu_all` | Generate all CODEX profiles, all RUNE profiles, TENOKE, OnlineFix, ALI213, CreamAPI, SmokeAPI v4 and Smoke v5 configs. |
 | `-acw` | Generate Achievement Watcher schemas for all supported languages and pack them into `steam_misc/extra_acw/extra_acw.zip`. |
 
 ### Skip content
@@ -149,6 +165,8 @@ To extend it:
 
 You can also create `top_owners_ids.txt` manually with one Steam64 ID per line. When you log in with a non-anonymous account, that account's ID is added to the top of the list.
 
+When generated from `top_owners_ids.html`, the helper also writes `top_owners_ids_alt1.txt` and `top_owners_ids_alt2.txt` for easy copying in comma-separated formats.
+
 ## Output layout
 
 By default the output is written under `_OUTPUT/` beside the tool:
@@ -186,10 +204,90 @@ _OUTPUT/
         extra_acw.zip
       extra_crk/
         CODEX/steam_emu.ini
+        CODEX/SteamClient/steam_emu.ini
         RUNE/steam_emu.ini
+        RUNE/Steakclient/steak_emu.ini
+        RUNE/SteamClient/steam_emu.ini
+        TENOKE/tenoke.ini
+        OnlineFix/OnlineFix.ini
+        ALI213/SteamConfig.ini
+        CreamAPI/cream_api.ini
+        SmokeAPI/SmokeAPI.config.json
+        Smoke/smoke.config.zon
 ```
 
 Some folders/files are created only when the corresponding switch is enabled or when Steam data is available.
+
+### CODEX/RUNE `[Crack]` entries
+
+The `[Crack]` section in CODEX and RUNE `steam_emu.ini` files maps filenames associated with the crack to the emulator identity:
+
+- Left side: the first 16 hex characters of `md5(filename)`
+- Right side: the first 16 hex characters of `md5("CODEX")` or `md5("RUNE")`
+
+The generator emits standard entries for `steam_emu.ini` and the renamed Steam API backups:
+
+- CODEX: `steam_api.cdx`, `steam_api64.cdx`
+- RUNE: `steam_api.rne`, `steam_api64.rne`, `steam_api.cdx`, `steam_api64.cdx`
+
+The CODEX API-only profile includes `[AchievementIcons]`, `[HTTP]` and `[Avatar]`; the SteamClient profile omits those sections. The RUNE profiles share the same INI settings and only differ in output filename/path (`steam_emu.ini` vs `steak_emu.ini`).
+
+### TENOKE config
+
+`-tenoke` writes `steam_misc/extra_crk/TENOKE/tenoke.ini` with:
+
+- `[TENOKE]`: app ID, user name, hexadecimal account ID, universe, account type, language, country from `ip_country` in `configs.user.ini`, and overlay disabled by default
+- `[DLC]`: DLC IDs and quoted names
+- `[ACHIEVEMENTS.<api>]`: `icon`, `icon_gray` and `hidden`
+- `[ACHIEVEMENTS.<api>.name]` / `.desc`: localized names and descriptions
+
+Copy `tenoke.ini` next to the game's `steam_api64.dll` (for Unity games usually `<Game>_Data/Plugins/x86_64/`).
+
+### OnlineFix config
+
+`-onlinefix` writes `steam_misc/extra_crk/OnlineFix/OnlineFix.ini` with:
+
+- `[Main]`: `RealAppId`, `FakeAppId` (480/Spacewar), language, build ID, install directory and DLC unlock flag
+- `[Misc]`: ticket emulation, extra protection, Photon and Steam Remote Play flags
+- `[Interfaces]`: Apps/User/Utils/Storage/UserStats/Friends/UGC/Inventory/AppTicket
+- `[Achievements]`: Steam achievement API names mapped to display names, when achievements are available
+- `[DLC]`: DLC IDs and names
+
+OnlineFix's `[Hashes]` section is omitted by default because it contains game-specific opaque values that cannot be derived from Steam metadata. If you already have an `OnlineFix.ini` with `[Hashes]`, preserve that section when merging.
+
+Copy `OnlineFix.ini` into the game folder beside the OnlineFix DLL.
+
+### ALI213 config
+
+`-ali213` writes `steam_misc/extra_crk/ALI213/SteamConfig.ini` with:
+
+- `[Settings]`: `AppID`, player name, language, `SaveType`, and `UnLockListedDLCOnly`
+- `[DLC]`: DLC IDs and names
+- `[Option]`: network blocking, file redirects and Steam stub decryption
+
+`API` is left blank because the matching `steam_api` version is optional and game-specific. Copy `SteamConfig.ini` into the game folder beside `steam_api.dll` / `steam_api64.dll`.
+
+### CreamAPI and Smoke configs
+
+These are **DLC/inventory unlocker proxies** that require the game's original Steam API and a legitimate Steam setup; they are not standalone offline emulators like Goldberg/CODEX/RUNE/TENOKE.
+
+- `-creamapi` writes `steam_misc/extra_crk/CreamAPI/cream_api.ini` with `[steam]`, `[steam_misc]` and the detected DLC list in `[dlc]`. Keep backups of the original `steam_api.dll` / `steam_api64.dll` as `steam_api_o.dll` / `steam_api64_o.dll`.
+- `-smokeapi` writes `steam_misc/extra_crk/SmokeAPI/SmokeAPI.config.json` using schema version 4. The detected DLC list is placed under `extra_dlcs`.
+- `-smoke` writes `steam_misc/extra_crk/Smoke/smoke.config.zon` for the active Smoke v5 replacement, using ZON format. The detected DLC list is placed under `.extra_dlcs`.
+- `-smoke_all` writes both Smoke config profiles.
+
+Copy the selected config next to the unlocker library (renamed proxy DLL or injected DLL) in the game folder.
+
+### Defaults and interface overrides
+
+- **CODEX/RUNE**: `AppId`, `AccountId`, `UserName` and `Language` come from the app/config data; `LobbyEnabled=1`, `Overlays=1`, `Offline=0`, `DLCUnlockall=0`. CODEX API-only also emits `SelfProtect=0`, `[AchievementIcons]`, `[HTTP]` and `[Avatar]`; CODEX SteamClient omits those. All RUNE profiles share the same settings, including `SelfProtect=0` and `BlockConnection=0`.
+- **TENOKE**: `universe=1`, `account_type=1`, `country` from `ip_country` (`US` by default), `overlay=false`, and achievement `hidden="0"` unless specified.
+- **OnlineFix**: `FakeAppId=480`, `BuildId=0`, `UnlockAllDLC=false`, all service interfaces enabled, and no `[Hashes]` section unless supplied explicitly.
+- **ALI213**: `SaveType=0`, `UnLockListedDLCOnly=1`, `FullBlockNetwork=1`, `FileRedirectCheck=1`, `DECRYPT_STEAM_STUB=0`; `API` is left blank.
+- **CreamAPI**: `orgapi=steam_api_o.dll`, `orgapi64=steam_api64_o.dll`, `extraprotection=false`, `forceoffline=false`, `disableuserinterface=false`; `unlockall=true` only when no DLC list was found.
+- **SmokeAPI v4 / Smoke v5**: `default_app_status` is `unlocked`, logging is off, inventory auto-injection is on, overrides are empty, and detected DLCs are placed in `extra_dlcs` / `.extra_dlcs`.
+
+The CODEX and RUNE `[Interfaces]` sections list all 39 interface keys recognized by GSE's `generate_interfaces` helper, with empty values by default. Running `gse_generate_interfaces` fills them from the original `steam_api(64).dll` and generates `steam_settings/steam_interfaces.txt`; the bundled helper updates `CODEX/steam_emu.ini` and `RUNE/steam_emu.ini` (not the extra profile paths). Other formats do not use interface-version overrides: OnlineFix's `[Interfaces]` contains boolean feature toggles, while ALI213, TENOKE, CreamAPI and Smoke have no `[Interfaces]` section.
 
 ### What is generated
 
@@ -206,7 +304,7 @@ Some folders/files are created only when the corresponding switch is enabled or 
 | `steam_misc/app_info/` | App product info, store details and launch/UFS metadata |
 | `steam_misc/app_backup/` | Downloaded backup files (zipped) |
 | `steam_misc/extra_acw/` | Achievement Watcher schema archive |
-| `steam_misc/extra_crk/` | CODEX / RUNE `steam_emu.ini` files |
+| `steam_misc/extra_crk/` | CODEX / RUNE / TENOKE emulator configs, OnlineFix, ALI213, CreamAPI and SmokeAPI/Smoke configs |
 | `steam_misc/app_scx/` | Steam Card Exchange images and INI metadata |
 | `steam_misc/app_screens/`, `app_videos/` | Screenshots, thumbnails and videos |
 
@@ -214,7 +312,19 @@ Some folders/files are created only when the corresponding switch is enabled or 
 
 - Path joins use `os.path` and the shared `join_path()` helper, so Windows-style path fragments work on Windows, Linux and macOS.
 - Python code includes `Darwin` handling for path redaction and launcher detection.
+- Printed `DEF_DIR` and `OUT_DIR` paths mask the local username (`%username%` on Windows, `$user` on Linux/macOS) and safely fall back when the environment variable is missing.
 - Build scripts and GitHub Actions workflows are included for Windows and Linux. There is no macOS build workflow in this repository yet; macOS users can run from Python source with the dependencies installed.
+
+## Bundled helpers and Windows launchers
+
+- Preconfigured Windows launcher profiles are included as `.cfg` + `.exe` pairs:
+  - `generate_emu_config.py_ini` — installs the Python dependencies
+  - `generate_emu_config.py_run_user` — normal generation with `-cdx -rne -acw -clr -tok`
+  - `generate_emu_config.py_run_anon` — anonymous/extra-media profile
+  - `generate_emu_config.py_run_test` — full extra-content profile
+- Matching scripts are in [`bat/`](./bat), and packaged `.exe` equivalents are in [`post_build/`](./post_build).
+- `_DEFAULT/0` is the shared base copied into every output. It includes the emulator version marker, `gse_acw_helper`, `gse_debug_switch`, `gse_generate_interfaces` and `gse_lobby_connect` launchers, plus `steam_misc/tools` helpers (`7za`, `au3` and batch scripts).
+- `external_components/pcgw_page.py` is an optional PCGamingWiki download helper module; it is not invoked by the default generation flow.
 
 ## Building from source
 
