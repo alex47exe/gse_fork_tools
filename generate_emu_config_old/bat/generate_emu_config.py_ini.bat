@@ -1,8 +1,5 @@
 @echo off
-pip install -U steam[client] git+https://github.com/alex47exe/steam_fork.git
-pip install pyinstaller 
-pip install requests
-pip install certifi
-pip install configobj
-pip install beautifulsoup4
+cd /d "%~dp0.."
+call "%~dp0..\recreate_venv_win.bat"
+exit /b %ERRORLEVEL%
 

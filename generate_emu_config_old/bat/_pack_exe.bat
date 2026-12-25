@@ -26,7 +26,7 @@ if not exist "%BUILD_DIR%\debug\" (
 
 set /a "PKG_EXE_MEM_PERCENT=90"
 set /a "PKG_EXE_DICT_SIZE_MB=384"
-set "PKG_EXE=..\_DEFAULT\0\steam_misc\tools\7za\7za.exe"
+set "PKG_EXE=..\_DEFAULT\platform\windows\steam_misc\tools\7za\7za.exe"
 if not exist "%PKG_EXE%" (
   1>&2 echo:packager wasn't found
   goto :end_script_with_err
@@ -36,18 +36,18 @@ if not exist "%PKG_EXE%" (
 
 echo:// packing latest generate_interfaces.exe for generate_emu_config
 
-set "ACHIVE_DIR=..\_DEFAULT\0\steam_misc\tools\generate_interfaces\generate_interfaces"
+set "ACHIVE_DIR=..\_DEFAULT\platform\windows\steam_misc\tools\generate_interfaces\generate_interfaces"
 
 if exist "%ACHIVE_DIR%\" (
   rmdir /s /q "%ACHIVE_DIR%"
 )
-mkdir "..\_DEFAULT\0\steam_misc\tools\generate_interfaces\generate_interfaces"
+mkdir "..\_DEFAULT\platform\windows\steam_misc\tools\generate_interfaces\generate_interfaces"
 
 set "TARGET_DIR=%BUILD_DIR%\release"
-xcopy /y "%TARGET_DIR%\tools\generate_interfaces\generate_interfaces_x32.exe" "..\_DEFAULT\0\steam_misc\tools\generate_interfaces\generate_interfaces\generate_interfaces.exe"*
-xcopy /y "%TARGET_DIR%\tools\generate_interfaces\generate_interfaces_x64.exe" "..\_DEFAULT\0\steam_misc\tools\generate_interfaces\generate_interfaces\generate_interfaces64.exe"*
+xcopy /y "%TARGET_DIR%\tools\generate_interfaces\generate_interfaces_x86.exe" "..\_DEFAULT\platform\windows\steam_misc\tools\generate_interfaces\generate_interfaces\generate_interfaces.exe"*
+xcopy /y "%TARGET_DIR%\tools\generate_interfaces\generate_interfaces_x64.exe" "..\_DEFAULT\platform\windows\steam_misc\tools\generate_interfaces\generate_interfaces\generate_interfaces64.exe"*
 
-set "ACHIVE_FILE=..\_DEFAULT\0\steam_misc\tools\generate_interfaces\generate_interfaces.7z"
+set "ACHIVE_FILE=..\_DEFAULT\platform\windows\steam_misc\tools\generate_interfaces\generate_interfaces.7z"
 if exist "%ACHIVE_FILE%" (
   del /f /q "%ACHIVE_FILE%"
 )
@@ -60,18 +60,18 @@ rmdir /s /q "%ACHIVE_DIR%"
 
 echo:// packing latest lobby_connect.exe for generate_emu_config
 
-set "ACHIVE_DIR=..\_DEFAULT\0\steam_misc\tools\lobby_connect\lobby_connect"
+set "ACHIVE_DIR=..\_DEFAULT\platform\windows\steam_misc\tools\lobby_connect\lobby_connect"
 
 if exist "%ACHIVE_DIR%\" (
   rmdir /s /q "%ACHIVE_DIR%"
 )
-mkdir "..\_DEFAULT\0\steam_misc\tools\lobby_connect\lobby_connect"
+mkdir "..\_DEFAULT\platform\windows\steam_misc\tools\lobby_connect\lobby_connect"
 
 set "TARGET_DIR=%BUILD_DIR%\release"
-xcopy /y "%TARGET_DIR%\tools\lobby_connect\lobby_connect_x32.exe" "..\_DEFAULT\0\steam_misc\tools\lobby_connect\lobby_connect\lobby_connect.exe"*
-xcopy /y "%TARGET_DIR%\tools\lobby_connect\lobby_connect_x64.exe" "..\_DEFAULT\0\steam_misc\tools\lobby_connect\lobby_connect\lobby_connect64.exe"*
+xcopy /y "%TARGET_DIR%\tools\lobby_connect\lobby_connect_x86.exe" "..\_DEFAULT\platform\windows\steam_misc\tools\lobby_connect\lobby_connect\lobby_connect.exe"*
+xcopy /y "%TARGET_DIR%\tools\lobby_connect\lobby_connect_x64.exe" "..\_DEFAULT\platform\windows\steam_misc\tools\lobby_connect\lobby_connect\lobby_connect64.exe"*
 
-set "ACHIVE_FILE=..\_DEFAULT\0\steam_misc\tools\lobby_connect\lobby_connect.7z"
+set "ACHIVE_FILE=..\_DEFAULT\platform\windows\steam_misc\tools\lobby_connect\lobby_connect.7z"
 if exist "%ACHIVE_FILE%" (
   del /f /q "%ACHIVE_FILE%"
 )

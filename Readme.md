@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.12%2B-blue" alt="Python 3.12+"></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.14%2B-blue" alt="Python 3.14+"></a>
   <a href="#cross-platform-support"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey" alt="Platforms"></a>
   <a href="https://github.com/Detanup01/gbe_fork_tools"><img src="https://img.shields.io/badge/upstream-Detanup01%2Fgbe__fork__tools-informational" alt="Upstream"></a>
 </p>
@@ -116,24 +116,36 @@ New switches: `-cdx_sc`, `-cdx_all`, `-rne`, `-rne_steak`, `-rne_sc`, `-rne_all`
 
 ## 📦 Requirements
 
-- **Python 3.12+** when running from source or building.
+- **Python 3.14+** when running from source or building.
 - A **Steam account** for full data; anonymous mode (`-anon`) has limited access.
 - Internet connection; connectivity is checked over HTTPS with DNS fallback.
-- Windows, Linux or macOS for Python path handling. Build scripts/workflows are provided for Windows and Linux; macOS users can run from source with the dependencies installed.
+- Windows, Linux or macOS for running from source. Frozen builds target every emulator platform: Windows `x86`/`x64`/`arm64` and Linux `x86`/`x64`/`arm64`. PyInstaller cannot cross-compile, so each build must run under a matching OS and Python bitness.
 
 ## ⚡ Quick start
 
-Run the setup commands from the repository root; each block enters `generate_emu_config_old/` first.
+Run the setup commands from the repository root; each block enters `generate_emu_config_old/` first. [`uv`](https://docs.astral.sh/uv/getting-started/installation/) is the recommended way to create the Python 3.14 environment and run the uncompiled script.
 
-### 🐍 Option 1 — Python virtual environment and pip
+### ⚡ Option 1 — uv (recommended)
 
-Create an isolated environment with Python 3.12 or newer, install `requirements.txt`, and run the script.
+`uv` can install Python 3.14, create `.venv`, install the locked dependencies and run the script without activation. The same commands work in PowerShell and Bash:
+
+```bash
+cd generate_emu_config_old
+uv sync --python 3.14
+uv run python generate_emu_config.py 480
+```
+
+If Python 3.14 is not installed locally, `uv` can download it automatically. The local setup/build wrappers will also try to install `uv` automatically when it is missing (via the official installer), then fall back to Python 3.14 `venv` + `pip` if `uv` cannot be installed.
+
+### 🐍 Option 2 — Python virtual environment and pip
+
+Create an isolated environment with Python 3.14 or newer, install `requirements.txt`, and run the script.
 
 **Windows (PowerShell):**
 
 ```powershell
 cd generate_emu_config_old
-py -3.12 -m venv .venv
+py -3.14 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
@@ -151,27 +163,16 @@ If PowerShell blocks activation, run the environment's Python directly instead:
 
 ```bash
 cd generate_emu_config_old
-python3.12 -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python generate_emu_config.py 480
 ```
 
-If `python3.12` is not installed under that exact name, use `python3 -m venv .venv` with a Python 3.12+ interpreter.
+If `python3.14` is not installed under that exact name, use `python3 -m venv .venv` with a Python 3.14+ interpreter.
 
-### ⚡ Option 2 — uv (Python environment and package manager)
-
-[`uv`](https://docs.astral.sh/uv/getting-started/installation/) can create the environment, manage Python versions and run the script without activation. The same commands work in PowerShell and Bash:
-
-```bash
-cd generate_emu_config_old
-uv venv --python 3.12
-uv pip install -r requirements.txt
-uv run python generate_emu_config.py 480
-```
-
-`uv` will use the `.venv` created in the tool folder. If Python 3.12 is not installed locally, newer `uv` versions can fetch a suitable interpreter automatically. You can also omit `--python 3.12` to use an already-installed compatible Python.
+### Running the tool
 
 After setup, run the full example with either `python` or `uv run python`:
 
@@ -201,6 +202,12 @@ generate_emu_config -cdx_all -rne_all -tenoke -onlinefix -ali213 -creamapi -smok
 
 # anonymous login with extra media
 generate_emu_config -anon -img -scr -scx 480
+
+# generate helpers/launcher detection for a specific target OS and architecture
+generate_emu_config --target-os=linux --target-arch=arm64 480
+
+# Windows game running through Wine/Proton on Linux or Linux ARM
+generate_emu_config --target-os=proton 480
 ```
 
 See [generate_emu_config_old/README.md](./generate_emu_config_old/README.md) for:
@@ -215,10 +222,16 @@ See [generate_emu_config_old/README.md](./generate_emu_config_old/README.md) for
 
 - Path joins use `os.path` and the shared `join_path()` helper, so Windows-style path fragments work on Linux/macOS as well.
 - Printed paths safely redact the local username and handle missing `USER`/`USERNAME` variables without crashing.
-- Launcher/startup code includes `Darwin` handling for macOS-specific path redaction and app detection.
-- Windows and Linux build workflows are included under `.github/workflows`; there is no macOS build pipeline yet.
+- `--target-os=<windows|linux|wine|proton>` and `--target-arch=<x86|x64|arm64>` control launcher detection and which platform helper overlay is copied into generated configs. By default the host OS/interpreter architecture is used.
+- For Windows games running through Wine/Proton on Linux or Linux ARM, use `--target-os=wine` or `--target-os=proton`: this selects Windows `.exe` launcher detection and the Windows helper overlay, and sets `is_under_proton=1` in `configs.main.ini`. The generated `steam_settings` includes both `app::cloud_save::win` and `app::cloud_save::linux` sections, so the emulator build loaded inside the prefix uses the matching one.
+- Platform helpers live in `_DEFAULT/platform/<os>` and optional `_DEFAULT/platform/<os>-<arch>` folders. Windows-only launchers, batch scripts and AutoIt tools are no longer copied into native Linux outputs; Wine/Proton targets do receive them.
+- Frozen builds target every emulator platform: Windows `x86`/`x64`/`arm64` and Linux `x86`/`x64`/`arm64`. GitHub Actions workflows are included for all six targets; there is no macOS build pipeline.
+- PyInstaller cannot cross-compile: run the build under the target OS and matching Python bitness. `uv` can download 64-bit/ARM64 Python 3.14, but 32-bit targets need an installed 32-bit Python 3.14 (`GSE_PYTHON` selects it).
+- Linux `x86` (and some Windows `x86`) dependencies such as `gevent`, `greenlet` and `pycryptodomex` have no 32-bit Python 3.14 wheels and are compiled from source; install a C/C++ toolchain and Python development headers.
 
 ## 🏗️ Building from source
+
+Build scripts use `uv` to create an isolated Python 3.14 build environment and run the stdlib build/package drivers. The wrappers try to install `uv` automatically when it is missing, then fall back to Python's `venv` + `pip` if `uv` is unavailable; `build_release.py` also supports that fallback when invoked directly.
 
 Windows:
 
@@ -226,17 +239,47 @@ Windows:
 cd generate_emu_config_old
 recreate_venv_win.bat
 rebuild_win.bat
+package_win.bat
 ```
+
+Pass `x86` or `arm64` to build another Windows target, for example `rebuild_win.bat x86`. For `x86`, install 32-bit Python 3.14 or set `GSE_PYTHON` to its `python.exe`.
 
 Linux:
 
 ```bash
 cd generate_emu_config_old
-sudo ./recreate_venv_linux.sh
-sudo ./rebuild_linux.sh
+./recreate_venv_linux.sh
+./rebuild_linux.sh
+./package_linux.sh
 ```
 
-Build outputs are written under `generate_emu_config_old/bin/win` or `bin/linux`. Optional packaging scripts are `package_win.bat` and `package_linux.sh`.
+Pass the target architecture as the first argument, for example `./rebuild_linux.sh arm64`. For Linux `x86`, run under a 32-bit userland with 32-bit Python 3.14 and set `GSE_PYTHON` if it is not on `PATH`.
+
+Build outputs are written to `generate_emu_config_old/bin/win-<arch>` or `bin/linux-<arch>`. Archives are written to `bin/package/generate_emu_config-win-<arch>.zip` and `bin/package/generate_emu_config-linux-<arch>.tar.bz2`.
+
+### Emulator release payloads
+
+`build_release.py` fetches the matching emulator files from [`alex47exe/gse_fork`](https://github.com/alex47exe/gse_fork/releases) and bundles them into the frozen generator:
+
+- Default: latest **stable** release.
+- `--include-prereleases`: select the latest published release, including prereleases.
+- `--release-tag <tag>`: select an exact gse_fork release tag.
+- Windows `x86`/`x64` → `emu-win-release.7z` + `emu-win-debug.7z`; Windows `arm64` → `emu-win_arm-release.7z` + `emu-win_arm-debug.7z`.
+- Linux `x86`/`x64` → `emu-linux-release.tar.bz2`; Linux `arm64` → `emu-linux_arm-release.tar.bz2`.
+
+The selected emulator binaries are staged into `_DEFAULT/platform/...` (Windows API DLLs, debug-switch 7z archives and helper tool archives; Linux `libsteam_api.so` and Linux helper tools) and merged into the built package. `EMU_RELEASE.txt` in the built package records the repository, release tag, prerelease flag and selected assets. Windows archive packing uses the bundled `7za.exe` automatically (or `--seven-zip`); Linux extraction uses Python’s standard library. Downloads are cached under `generate_emu_config_old/.cache/gse_fork_releases` (override with `--emu-cache-dir`), and `GITHUB_TOKEN`/`GH_TOKEN` is used for GitHub API requests when available.
+
+ARM64 assets are currently present only in prereleases; if the selected stable release lacks them, the build stops with a clear message telling you to use `--include-prereleases` or `--release-tag <tag>`. Use `--skip-emu-payload` for local development builds that should not download emulator files.
+
+The release workflow exposes `gse_release_tag` and `include_prereleases` inputs; pull-request builds select the latest release including prereleases so ARM64 targets can be built. The `Rebuild` wrappers accept the same extra arguments after the architecture, for example:
+
+```bat
+rebuild_win.bat arm64 --include-prereleases
+```
+
+```bash
+./rebuild_linux.sh arm64 --release-tag 2026_12_25
+```
 
 ## 🙏 Credits
 

@@ -15,8 +15,14 @@ jobs:
     name: "Gen emu config win"
     if: ${{ !cancelled() }}
     uses: "./.github/workflows/gen_emu_config_old-build-win.yml"
+    with:
+      gse_release_tag: ""
+      include_prereleases: true
 
   script-linux:
     name: "Gen emu config linux"
     if: ${{ !cancelled() }}
     uses: "./.github/workflows/gen_emu_config_old-build-linux.yml"
+    with:
+      gse_release_tag: ""
+      include_prereleases: true

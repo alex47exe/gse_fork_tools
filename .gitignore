@@ -5,6 +5,7 @@
 # PYTHON
 **/.env
 **/.venv
+**/.venv-*
 **/__pycache__
 
 # PROTOBUF
@@ -13,6 +14,9 @@
 # SPECIFIC
 /build
 /third-party
+
+# CACHE
+**/.cache
 
 # TOOLS
 

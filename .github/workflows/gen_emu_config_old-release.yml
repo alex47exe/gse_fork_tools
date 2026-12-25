@@ -3,6 +3,17 @@ name: "Gen emu cfg old RELEASE"
 on:
   workflow_dispatch:
     # allows manual trigger
+    inputs:
+      gse_release_tag:
+        description: "gse_fork release tag to bundle (empty = latest stable)"
+        required: false
+        type: string
+        default: ""
+      include_prereleases:
+        description: "Select the latest prerelease when no tag is given"
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: "write"
@@ -12,8 +23,14 @@ jobs:
     name: "Gen emu config win"
     if: ${{ !cancelled() }}
     uses: "./.github/workflows/gen_emu_config_old-build-win.yml"
+    with:
+      gse_release_tag: ${{ inputs.gse_release_tag }}
+      include_prereleases: ${{ inputs.include_prereleases }}
 
   script-linux:
     name: "Gen emu config linux"
     if: ${{ !cancelled() }}
     uses: "./.github/workflows/gen_emu_config_old-build-linux.yml"
+    with:
+      gse_release_tag: ${{ inputs.gse_release_tag }}
+      include_prereleases: ${{ inputs.include_prereleases }}

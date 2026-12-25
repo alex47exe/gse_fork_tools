@@ -1,28 +1,25 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
+script_dir=$(cd -- "$(dirname -- "${0}")" && pwd)
+cd "$script_dir"
 
-if [ "$(id -u)" -ne 0 ]; then
-  echo "Please run as root" >&2
+arch="${1:-x64}"
+shift || true
+
+source "$script_dir/uv_bootstrap.sh"
+
+if [ -n "$GSE_UV_CMD" ]; then
+  uv_python="${GSE_PYTHON_CMD:-3.14}"
+  "$GSE_UV_CMD" run --no-project --python "$uv_python" python package_release.py --platform linux --arch "$arch" "$@"
+  exit $?
+fi
+
+if [ -z "$GSE_PYTHON_CMD" ]; then
+  echo "[X] Python 3.14 was not found and uv could not be installed." >&2
+  echo "    Install uv: https://docs.astral.sh/uv/getting-started/installation/" >&2
+  echo "    Or install Python 3.14: https://www.python.org/downloads/" >&2
   exit 1
 fi
 
-build_dir="bin/linux"
-out_dir="bin/package/linux"
-script_dir=$( cd -- "$( dirname -- "${0}" )" &> /dev/null && pwd )
-
-[[ -d "$script_dir/$build_dir" ]] || {
-  echo "[X] build folder wasn't found" >&2
-  exit 1
-}
-
-apt update || exit 1
-apt install tar -y || exit 1
-
-mkdir -p "$script_dir/$out_dir"
-
-archive_file="$script_dir/$out_dir/generate_emu_config-linux.tar.bz2"
-[[ -f "$archive_file" ]] && rm -f "$archive_file"
-
-pushd "$script_dir/$build_dir"
-tar -c -j -vf "$archive_file" $(ls -d */)
-popd
+"$GSE_PYTHON_CMD" package_release.py --platform linux --arch "$arch" "$@"

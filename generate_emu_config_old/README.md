@@ -67,21 +67,33 @@ All outputs are placed below `steam_misc/extra_crk/` inside the app output folde
 
 ## 📦 Requirements
 
-- Python 3.12+ when running from source or building
+- **Python 3.14+** when running from source or building
 - A Steam account for full data access. Anonymous login (`-anon`) is supported but has limited access to Steam data.
 - An Internet connection. Connectivity is checked over HTTPS with a DNS fallback.
 - Dependencies from [`requirements.txt`](./requirements.txt)
+- [`uv`](https://docs.astral.sh/uv/getting-started/installation/) is recommended for creating the Python 3.14 environment and running the uncompiled scripts
 
 ## ⚙️ Setup
 
-You can install and run the generator with either a standard Python virtual environment or [`uv`](https://docs.astral.sh/uv/getting-started/installation/).
+You can install and run the generator with [`uv`](https://docs.astral.sh/uv/getting-started/installation/) (recommended) or a standard Python virtual environment.
+
+### ⚡ uv (recommended)
+
+`uv` can install Python 3.14, create the `.venv`, install the locked dependencies and run the script without activation. The same commands work in PowerShell and Bash:
+
+```bash
+uv sync --python 3.14
+uv run python generate_emu_config.py 480
+```
+
+`uv run` automatically uses the `.venv` in the current folder. If Python 3.14 is unavailable locally, newer `uv` versions can download a suitable Python. The Windows launch scripts (`bat/generate_emu_config.py_ini.bat` and `bat/generate_emu_config.py_run_*.bat`) and Linux wrappers also bootstrap `uv` when it is missing, then fall back to Python 3.14 `venv` + `pip` if `uv` cannot be installed.
 
 ### 🐍 Python virtual environment + pip
 
 **Windows (PowerShell):**
 
 ```powershell
-py -3.12 -m venv .venv
+py -3.14 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
@@ -98,26 +110,14 @@ If PowerShell execution policy blocks `.ps1` activation, invoke the environment 
 **Linux / macOS:**
 
 ```bash
-python3.12 -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python generate_emu_config.py 480
 ```
 
-Replace `python3.12` with `python3` if your Python 3.12+ interpreter uses that name.
-
-### ⚡ uv
-
-`uv` can create the `.venv`, install the dependencies and run the script without activation. The same commands work in PowerShell and Bash:
-
-```bash
-uv venv --python 3.12
-uv pip install -r requirements.txt
-uv run python generate_emu_config.py 480
-```
-
-`uv run` automatically uses the `.venv` in the current folder. If Python 3.12 is unavailable locally, newer `uv` versions can download a suitable Python; alternatively omit `--python 3.12` to use an installed compatible interpreter.
+Replace `python3.14` with `python3` if your Python 3.14+ interpreter uses that name.
 
 After setup, use `python generate_emu_config.py ...` with the venv active, or `uv run python generate_emu_config.py ...` from the tool folder.
 
@@ -148,6 +148,12 @@ generate_emu_config -cdx_all -rne_all -tenoke -onlinefix -ali213 -creamapi -smok
 
 # batch generation using the default preset
 generate_emu_config -img -scr -vids_low -scx -acw 421050 480
+
+# generate helpers and launcher detection for another native Linux target
+generate_emu_config --target-os=linux --target-arch=arm64 480
+
+# Windows game running through Wine/Proton on Linux or Linux ARM
+generate_emu_config --target-os=proton 480
 ```
 
 ## 🎛️ Switches
@@ -164,6 +170,8 @@ generate_emu_config -img -scr -vids_low -scx -acw 421050 480
 | `-anon` | Log in anonymously. Data is limited; achievements and some app information may be unavailable. |
 | `-tok` | Save the account refresh token to `refresh_tokens.json` for reuse on later runs. |
 | `-find` | Start app ID finder mode; intended for use with `-rel_raw`. On Windows the `appid_finder/` helper launches the AutoIt workflow. |
+| `--target-os=<windows\|linux\|wine\|proton>` | Target platform for launcher detection and helper overlays. `wine`/`proton` target Windows games running under Wine/Proton on Linux or Linux ARM and set `is_under_proton=1`. Defaults to the host OS. |
+| `--target-arch=<x86\|x64\|arm64>` | Target architecture for platform helper overlays. Defaults to the host interpreter bitness. |
 
 ### Additional content
 
@@ -204,11 +212,12 @@ generate_emu_config -img -scr -vids_low -scx -acw 421050 480
 
 Generated configs start from complete commented templates instead of minimal fragments:
 
-- `_DEFAULT/0` — shared base copied first. Contains the emulator version marker and helper tools.
+- `_DEFAULT/0` — shared base copied first. Contains the emulator version marker.
+- `_DEFAULT/platform/<os>` (and optional `<os>-<arch>`) — platform-specific helpers copied according to `--target-os`/`--target-arch`.
 - `_DEFAULT/<preset>` — complete preset selected with `-def1` … `-def5` (`_DEFAULT/1` is included and is the default).
 - `_DEFAULT/<appid>` — optional per-app override copied last if the folder exists.
 
-Folders are copied in the order `0` → selected preset → `<appid>`, so later files override earlier ones.
+Folders are copied in the order `0` → selected preset → `<appid>` → platform overlay, so later files override earlier ones.
 
 <p align="center">
   <img src="../assets/flow-presets.svg" alt="Preset layering and override order" width="100%">
@@ -430,9 +439,12 @@ The CODEX and RUNE `[Interfaces]` sections list all 39 interface keys recognized
 ## 🌍 Cross-platform notes
 
 - Path joins use `os.path` and the shared `join_path()` helper, so Windows-style path fragments work on Windows, Linux and macOS.
-- Python code includes `Darwin` handling for path redaction and launcher detection.
 - Printed `DEF_DIR` and `OUT_DIR` paths mask the local username (`%username%` on Windows, `$user` on Linux/macOS) and safely fall back when the environment variable is missing.
-- Build scripts and GitHub Actions workflows are included for Windows and Linux. There is no macOS build workflow in this repository yet; macOS users can run from Python source with the dependencies installed.
+- `--target-os=<windows|linux|wine|proton>` and `--target-arch=<x86|x64|arm64>` control launcher detection and which helper overlay is copied into generated configs; by default the host OS and interpreter bitness are used.
+- For Windows games running through Wine/Proton on Linux or Linux ARM, use `--target-os=wine` or `--target-os=proton`: this selects Windows `.exe` launcher detection and the Windows helper overlay, and writes `is_under_proton=1` into `configs.main.ini`. The generator still emits both cloud-save sections (`app::cloud_save::win` and `app::cloud_save::linux`), so the emulator build actually loaded inside the prefix uses the correct paths.
+- Platform helpers live in `_DEFAULT/platform/<os>` and optional `_DEFAULT/platform/<os>-<arch>` folders. Windows-only launchers and tools are not copied into native Linux outputs; Wine/Proton targets do receive them.
+- Build scripts and GitHub Actions workflows cover every emulator target: Windows `x86`/`x64`/`arm64` and Linux `x86`/`x64`/`arm64`. There is no macOS build workflow; macOS users can run from Python source with the dependencies installed.
+- PyInstaller cannot cross-compile, so each frozen build must run under a matching OS and Python bitness. Set `GSE_PYTHON` to select a specific Python 3.14 interpreter (required for 32-bit builds when it is not the default).
 
 ## 🧰 Bundled helpers and Windows launchers
 
@@ -442,10 +454,13 @@ The CODEX and RUNE `[Interfaces]` sections list all 39 interface keys recognized
   - `generate_emu_config.py_run_anon` — anonymous/extra-media profile
   - `generate_emu_config.py_run_test` — full extra-content profile
 - Matching scripts are in [`bat/`](./bat), and packaged `.exe` equivalents are in [`post_build/`](./post_build).
-- `_DEFAULT/0` is the shared base copied into every output. It includes the emulator version marker, `gse_acw_helper`, `gse_debug_switch`, `gse_generate_interfaces` and `gse_lobby_connect` launchers, plus `steam_misc/tools` helpers (`7za`, `au3` and batch scripts).
+- `_DEFAULT/0` is the shared base copied into every output (currently the emulator version marker).
+- `_DEFAULT/platform/windows` contains the Windows-only helpers copied into generated Windows configs: `gse_acw_helper`, `gse_debug_switch`, `gse_generate_interfaces`, `gse_lobby_connect`, and `steam_misc/tools` (`7za`, `au3` and batch scripts). Frozen builds additionally stage the selected gse_fork emulator DLLs/7z archives there (and ARM64 emulator files under `_DEFAULT/platform/windows-arm64`); Linux builds stage `libsteam_api.so` and Linux helpers under `_DEFAULT/platform/linux-<arch>`.
 - `external_components/pcgw_page.py` is an optional PCGamingWiki download helper module; it is not invoked by the default generation flow.
 
 ## 🏗️ Building from source
+
+Build scripts use `uv` to prepare a Python 3.14 build environment and run the stdlib build/package drivers. The wrappers try to install `uv` automatically when it is missing, then fall back to Python's `venv` + `pip` if `uv` is unavailable; `build_release.py` also supports that fallback when invoked directly.
 
 Windows:
 
@@ -453,17 +468,37 @@ Windows:
 cd generate_emu_config_old
 recreate_venv_win.bat
 rebuild_win.bat
+package_win.bat
 ```
 
-Linux (Debian/Ubuntu; the setup script uses `apt`):
+Pass `x86` or `arm64` to build another Windows target, for example `rebuild_win.bat x86`. For `x86`, install 32-bit Python 3.14 or set `GSE_PYTHON` to its `python.exe`.
+
+Linux:
 
 ```bash
 cd generate_emu_config_old
-sudo ./recreate_venv_linux.sh
-sudo ./rebuild_linux.sh
+./recreate_venv_linux.sh
+./rebuild_linux.sh
+./package_linux.sh
 ```
 
-Build outputs are written under `bin/win` or `bin/linux`. Optional packaging scripts are `package_win.bat` and `package_linux.sh`.
+Pass the target architecture as the first argument, for example `./rebuild_linux.sh arm64`. Linux `x86` requires a 32-bit userland with 32-bit Python 3.14 development headers and a C/C++ toolchain; `gevent`, `greenlet` and `pycryptodomex` lack 32-bit Python 3.14 wheels and are compiled from source.
+
+Build outputs are written to `bin/win-<arch>` or `bin/linux-<arch>`. Archives are written to `bin/package/generate_emu_config-win-<arch>.zip` and `bin/package/generate_emu_config-linux-<arch>.tar.bz2`.
+
+### Emulator release payloads
+
+`build_release.py` retrieves the correct emulator files from [`alex47exe/gse_fork`](https://github.com/alex47exe/gse_fork/releases) for the target being built:
+
+- Default: latest stable release.
+- `--include-prereleases`: latest published release including prereleases.
+- `--release-tag <tag>`: exact gse_fork release tag.
+- Windows `x86`/`x64`: `emu-win-release.7z` + `emu-win-debug.7z` → `_DEFAULT/platform/windows` API DLLs, `steam_api*.7z` / `steamclient*.7z`, `generate_interfaces.7z`, `lobby_connect.7z`.
+- Windows `arm64`: `emu-win_arm-release.7z` + `emu-win_arm-debug.7z` → `_DEFAULT/platform/windows-arm64`.
+- Linux `x86`/`x64`: `emu-linux-release.tar.bz2` → `_DEFAULT/platform/linux-x86` and `linux-x64` (`libsteam_api.so` and Linux helper tools).
+- Linux `arm64`: `emu-linux_arm-release.tar.bz2` → `_DEFAULT/platform/linux-arm64`.
+
+The selected tag, prerelease flag and asset names are written to `EMU_RELEASE.txt` in the built package. Downloads are cached in `.cache/gse_fork_releases`; pass `--emu-cache-dir` to change it, `--seven-zip` to choose 7-Zip on Windows, or `--skip-emu-payload` to skip bundling emulator files for a local development build. `GITHUB_TOKEN`/`GH_TOKEN` is used for GitHub API requests when set. ARM64 emulator assets are currently only published in prereleases, so selecting a stable release without ARM64 assets fails with guidance to use `--include-prereleases` or `--release-tag`.
 
 ## 🩺 Troubleshooting
 

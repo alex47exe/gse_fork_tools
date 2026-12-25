@@ -1,5 +1,5 @@
 from external_components import (
-    ach_watcher_gen, cdx_gen, rne_gen, tnk_gen, onlinefix_gen, ali213_gen, creamapi_gen, smoke_gen, app_images, app_details, safe_name, scx_gen, pcgw_page, top_own, cloud_dirs
+    ach_watcher_gen, cdx_gen, rne_gen, tnk_gen, onlinefix_gen, ali213_gen, creamapi_gen, smoke_gen, app_images, app_details, safe_name, scx_gen, pcgw_page, top_own, cloud_dirs, platform_utils
 )
 from external_components.path_utils import join_path
 from stats_schema_achievement_gen import achievements_gen
@@ -26,6 +26,9 @@ import urllib.request
 import time
 import threading
 import traceback
+
+if sys.version_info < (3, 14):
+    raise SystemExit("Python 3.14+ is required to run generate_emu_config")
 
 
 # Steam ids with public profiles that own a lot of games --- https://steamladder.com/ladder/games/
@@ -807,6 +810,8 @@ def help():
     print(" -tok:      save login_token to disk, the logged-on account will be saved")
     print(" -clr:      clear output folder before generating the complete game config")
     print("            do note that it will not work when '-rel_raw' argument is used too")
+    print(" --target-os=<windows|linux|wine|proton>: target platform; wine/proton = Windows games under Wine/Proton (default: host OS)")
+    print(" --target-arch=<x86|x64|arm64>: target architecture used for platform helpers (default: host architecture)")
     print("\nAll switches are optional except appid, at least 1 appid must be provided")
     print("\nAutomate the login prompt:")
     print(" * You can create a file called 'my_login.txt' beside the script, then add your:")
@@ -848,6 +853,9 @@ def main():
     SKIP_CLOUD_DIRS = False
     #DEFAULT_PRESET = True
     DEFAULT_PRESET_NO = 1
+    TARGET_OS = platform_utils.host_os()
+    TARGET_ARCH = platform_utils.host_arch()
+    TARGET_IS_WINE = False
 
     if len(sys.argv) < 2:
         help()
@@ -946,6 +954,23 @@ def main():
         elif f'{appid}'.lower() == '-def5':
             #DEFAULT_PRESET = True
             DEFAULT_PRESET_NO = 5
+        elif f'{appid}'.lower().startswith(('--target-os=', '-target_os=', '-target-os=')):
+            raw_target = f'{appid}'.split('=', 1)[1]
+            try:
+                TARGET_OS, TARGET_IS_WINE = platform_utils.normalize_target_os(raw_target)
+            except ValueError as ex:
+                print(f'___ {ex}')
+                sys.exit(1)
+            if TARGET_OS not in platform_utils.SUPPORTED_TARGET_OSES:
+                print(f'___ Unsupported target OS for emulator helpers: {raw_target}')
+                sys.exit(1)
+        elif f'{appid}'.lower().startswith(('--target-arch=', '-target_arch=', '-target-arch=')):
+            raw_target = f'{appid}'.split('=', 1)[1]
+            try:
+                TARGET_ARCH = platform_utils.normalize_arch(raw_target)
+            except ValueError as ex:
+                print(f'___ {ex}')
+                sys.exit(1)
         else:
             print(f'___ Invalid switch: {appid}')
             help()
@@ -1222,13 +1247,11 @@ def main():
 
     user_name = ''
     user_repl = ''
-    if platform.system() == "Windows": # Windows
+    host_os = platform_utils.host_os()
+    if host_os == "windows":
         user_name = os.getenv("USERNAME") or ""
         user_repl = r'%username%'
-    elif platform.system() == "Linux": # Linux
-        user_name = os.getenv("USER") or ""
-        user_repl = r'$user'
-    elif platform.system() == "Darwin": # macOS
+    else:
         user_name = os.getenv("USER") or ""
         user_repl = r'$user'
 
@@ -1349,6 +1372,9 @@ def main():
         if os.path.exists(os.path.join(root_def_dir, str(appid))):
             shutil.copytree(os.path.join(root_def_dir, str(appid)), base_out_dir, dirs_exist_ok=True) # copy from preset app dir
             print(f"[ ] __ app emu config from <DEF_DIR>\\{str(appid)} folder")
+        copied_platforms = platform_utils.copy_platform_overlay(root_def_dir, base_out_dir, TARGET_OS, TARGET_ARCH)
+        if copied_platforms:
+            print(f"[ ] __ platform helpers for {TARGET_OS}-{TARGET_ARCH} from <DEF_DIR>\\platform\\{copied_platforms[-1]} folder")
 
         with open(os.path.join(emu_settings_dir, "steam_appid.txt"), 'w') as f:
             f.write(str(appid))
@@ -1478,6 +1504,8 @@ def main():
 
         # use ConfigObj to correctly update existing 'configs.main.ini' copied from ./DEFAULT configuration --- START, read ini
         configs_main = ConfigObj(os.path.join(emu_settings_dir, "configs.main.ini"), encoding='utf-8')
+        if TARGET_IS_WINE:
+            configs_main['main::general']['is_under_proton'] = '1'
 
         # use CongigObj to correctly update existing 'configs.main.ini' copied from ./DEFAULT configuration --- END, write ini
         configs_main.write()
@@ -1705,15 +1733,8 @@ def main():
                     if all(app_exe.lower().find(unwanted_exe_b) < 0 for unwanted_exe_b in unwanted_app_exe_benchmark):
                         app_mode_tmp = app_mode_tmp + " _no_benchmark_ "
 
-                    if platform.system() == "Windows": # Windows
-                        if app_exe.lower().endswith(".exe"):
-                            break
-                    elif platform.system() == "Linux": # Linux
-                        if app_exe.lower().endswith(".sh"):
-                            break
-                    elif platform.system() == "Darwin": # OSX
-                        if app_exe.lower().endswith(".app"):
-                            break
+                    if platform_utils.is_launcher_for_os(app_exe, TARGET_OS):
+                        break
 
                 if default_app_exe:
                     app_exe = default_app_exe

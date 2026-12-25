@@ -1,0 +1,15 @@
+[project]
+name = "generate-emu-config"
+version = "0.1.0"
+description = "Generate Steam emulator configs, metadata, media and helper config files"
+requires-python = ">=3.14"
+dependencies = [
+    "steam[client] @ git+https://github.com/alex47exe/steam_fork.git@patch-1",
+    "requests",
+    "certifi",
+    "configobj",
+    "beautifulsoup4",
+]
+
+[tool.uv]
+package = false

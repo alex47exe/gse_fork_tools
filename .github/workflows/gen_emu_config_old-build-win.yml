@@ -3,83 +3,109 @@ name: "Build gen_emu_config script (Windows)"
 on:
   workflow_call:
     # needed since it allows this to become a reusable workflow
+    inputs:
+      gse_release_tag:
+        description: "gse_fork release tag to bundle (empty = latest stable)"
+        required: false
+        type: string
+        default: ""
+      include_prereleases:
+        description: "Select the latest prerelease when no tag is given"
+        required: false
+        type: boolean
+        default: false
   workflow_dispatch:
     # allows manual trigger
+    inputs:
+      gse_release_tag:
+        description: "gse_fork release tag to bundle (empty = latest stable)"
+        required: false
+        type: string
+        default: ""
+      include_prereleases:
+        description: "Select the latest prerelease when no tag is given"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: "write"
 
 env:
-  ARTIFACT_NAME: "gen_emu_cfg-Windows-Release-${{ github.sha }}"
   SCRIPT_BASE_DIR: "generate_emu_config_old"
-  PACKAGE_BASE_DIR: "generate_emu_config_old/bin/win"
-  THIRD_PARTY_BASE_DIR: "third-party"
+  GITHUB_TOKEN: ${{ github.token }}
+  GSE_RELEASE_TAG: ${{ inputs.gse_release_tag }}
+  GSE_INCLUDE_PRERELEASES: ${{ inputs.include_prereleases }}
 
 jobs:
   build:
-    runs-on: "windows-2022"
+    name: "Windows ${{ matrix.arch }}"
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: windows-2022
+            python_arch: x64
+          - arch: x86
+            runner: windows-2022
+            python_arch: x86
+          - arch: arm64
+            runner: windows-11-arm
+            python_arch: arm64
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@v6
 
-      - name: Download emu-win-release.7z
-        uses: robinraju/release-downloader@v1.6
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Set up Python 3.14 (x64/x86)
+        if: matrix.arch != 'arm64'
+        uses: actions/setup-python@v7
         with:
-          repository: 'alex47exe/gse_fork'
-          fileName: 'emu-win-release.7z'
-          latest: true
+          python-version: "3.14"
+          architecture: ${{ matrix.python_arch }}
 
-      - name: Download emu-win-debug.7z
-        uses: robinraju/release-downloader@v1.6
-        with:
-          repository: 'alex47exe/gse_fork'
-          fileName: 'emu-win-debug.7z'
-          latest: true
+      - name: Resolve Python 3.14 interpreter
+        shell: pwsh
+        run: |
+          if ("${{ matrix.arch }}" -eq "arm64") {
+            uv python install 3.14
+            $python = uv python find 3.14
+          } else {
+            $python = (Get-Command python).Source
+          }
+          "PYTHON_EXE=$python" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
-      - name: Install 7z
-        run: choco install 7zip --no-progress
-
-      - name: Extract emu-win-release.7z
-        run: 7z x emu-win-release.7z -oD:/a/gse_fork_tools/gse_fork_tools/_gse_release_win
-
-      - name: Extract emu-win-debug.7z
-        run: 7z x emu-win-debug.7z -oD:/a/gse_fork_tools/gse_fork_tools/_gse_release_win
-
-      - name: "Set up Python"
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: "Ensure LF line ending"
-        shell: "cmd"
+      - name: Ensure LF line ending
+        shell: cmd
         working-directory: "${{ github.workspace }}"
         run: |
           git config --local core.autocrlf false
           git config --system core.autocrlf false
           git config --global core.autocrlf false
 
-      - name: "Install env"
-        shell: "cmd"
+      - name: Build
+        shell: pwsh
         working-directory: "${{ env.SCRIPT_BASE_DIR }}"
-        run: recreate_venv_win.bat
-
-      - name: "Rebuild"
-        shell: "cmd"
-        working-directory: "${{ env.SCRIPT_BASE_DIR }}"
-        run: rebuild_win.bat
-
-      # compress only contents of bin/win directory into a 7z archive without preceding paths, using Ultra compression level
-      - name: Compress build package
         run: |
-          cd ${{ env.SCRIPT_BASE_DIR }}/bin/win
-          7z a -mx=9 ../../gen_emu_cfg-Windows-Release.7z *
+          $buildArgs = @('build_release.py', '--platform', 'windows', '--arch', '${{ matrix.arch }}')
+          if ($env:GSE_RELEASE_TAG) { $buildArgs += @('--release-tag', $env:GSE_RELEASE_TAG) }
+          if ($env:GSE_INCLUDE_PRERELEASES -eq 'true') { $buildArgs += '--include-prereleases' }
+          uv run --no-project --python "$env:PYTHON_EXE" python @buildArgs
 
-      # upload 7z artifact
-      - name: "Upload build package"
-        uses: actions/upload-artifact@v4
+      - name: Package
+        shell: pwsh
+        working-directory: "${{ env.SCRIPT_BASE_DIR }}"
+        run: uv run --no-project --python "$env:PYTHON_EXE" python package_release.py --platform windows --arch "${{ matrix.arch }}"
+
+      - name: Upload build package
+        uses: actions/upload-artifact@v7
         with:
-          name: "gen_emu_cfg-Windows-Release-${{ github.sha }}"
-          path: "${{ env.SCRIPT_BASE_DIR }}/gen_emu_cfg-Windows-Release.7z"
+          name: "gen_emu_cfg-Windows-${{ matrix.arch }}-Release-${{ github.sha }}"
+          path: "${{ env.SCRIPT_BASE_DIR }}/bin/package/generate_emu_config-win-${{ matrix.arch }}.zip"
           if-no-files-found: "error"
           retention-days: 1

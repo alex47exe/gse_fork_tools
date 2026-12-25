@@ -3,79 +3,113 @@ name: "Build gen_emu_config script (Linux)"
 on:
   workflow_call:
     # needed since it allows this to become a reusable workflow
+    inputs:
+      gse_release_tag:
+        description: "gse_fork release tag to bundle (empty = latest stable)"
+        required: false
+        type: string
+        default: ""
+      include_prereleases:
+        description: "Select the latest prerelease when no tag is given"
+        required: false
+        type: boolean
+        default: false
   workflow_dispatch:
     # allows manual trigger
+    inputs:
+      gse_release_tag:
+        description: "gse_fork release tag to bundle (empty = latest stable)"
+        required: false
+        type: string
+        default: ""
+      include_prereleases:
+        description: "Select the latest prerelease when no tag is given"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: "write"
 
 env:
-  ARTIFACT_NAME: "gen_emu_cfg-Linux-Release-${{ github.sha }}"
   SCRIPT_BASE_DIR: "generate_emu_config_old"
-  PACKAGE_BASE_DIR: "generate_emu_config_old/bin/linux"
-  THIRD_PARTY_BASE_DIR: "third-party"
+  GITHUB_TOKEN: ${{ github.token }}
+  GSE_RELEASE_TAG: ${{ inputs.gse_release_tag }}
+  GSE_INCLUDE_PRERELEASES: ${{ inputs.include_prereleases }}
 
 jobs:
   build:
-    runs-on: "ubuntu-22.04"
+    name: "Linux ${{ matrix.arch }}"
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@v6
 
-      - name: Download emu-linux-release.tar.bz2
-        uses: robinraju/release-downloader@v1.6
-        with:
-          repository: 'alex47exe/gse_fork'
-          fileName: 'emu-linux-release.tar.bz2'
-          latest: true
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
 
-      - name: Download emu-linux-debug.tar.bz2
-        uses: robinraju/release-downloader@v1.6
-        with:
-          repository: 'alex47exe/gse_fork'
-          fileName: 'emu-linux-debug.tar.bz2'
-          latest: true
+      - name: Install Python 3.14
+        run: uv python install 3.14
 
-      - name: Ensure _gse_release_linux directory exists
-        run: mkdir -p ./_gse_release_linux
-
-      - name: Extract emu-linux-release.tar.bz2
-        run: tar xjf emu-linux-release.tar.bz2 -C ./_gse_release_linux
-
-      - name: Extract emu-linux-debug.tar.bz2
-        run: tar xjf emu-linux-debug.tar.bz2 -C ./_gse_release_linux
-
-      # env
-      - name: "Install env"
-        shell: "bash"
+      - name: Build and package
         working-directory: "${{ env.SCRIPT_BASE_DIR }}"
-        run: sudo chmod 777 recreate_venv_linux.sh && sudo ./recreate_venv_linux.sh
-
-      # fix folder permissions! not sure why this fails
-      # nested subdirs "build/linux/release" cause permission problems
-      - name: "Give all permissions to repo folder"
-        shell: "bash"
-        working-directory: "${{ github.workspace }}"
-        run: sudo chmod -R 777 "${{ github.workspace }}"
-
-      # build
-      - name: "Rebuild"
-        shell: "bash"
-        working-directory: "${{ env.SCRIPT_BASE_DIR }}"
-        run: sudo chmod 777 rebuild_linux.sh && ./rebuild_linux.sh
-
-      # compress only contents of bin/win directory into a tar.bz2 archive without preceding paths, using bzip2 compression
-      - name: Compress build package with maximum compression
         run: |
-          cd ${{ env.SCRIPT_BASE_DIR }}/bin/linux
-          tar -cjf ../../gen_emu_cfg-Linux-Release.tar.bz2 *
+          python_exe=$(uv python find 3.14)
+          build_args=(--platform linux --arch "${{ matrix.arch }}")
+          if [ -n "${GSE_RELEASE_TAG:-}" ]; then build_args+=(--release-tag "$GSE_RELEASE_TAG"); fi
+          if [ "${GSE_INCLUDE_PRERELEASES:-false}" = "true" ]; then build_args+=(--include-prereleases); fi
+          uv run --no-project --python "$python_exe" python build_release.py "${build_args[@]}"
+          uv run --no-project --python "$python_exe" python package_release.py --platform linux --arch "${{ matrix.arch }}"
 
-      # upload tar.bz2 artifact
-      - name: "Upload build package"
-        uses: actions/upload-artifact@v4
+      - name: Upload build package
+        uses: actions/upload-artifact@v7
         with:
-          name: "gen_emu_cfg-Linux-Release-${{ github.sha }}"
-          path: "${{ env.SCRIPT_BASE_DIR }}/gen_emu_cfg-Linux-Release.tar.bz2"
+          name: "gen_emu_cfg-Linux-${{ matrix.arch }}-Release-${{ github.sha }}"
+          path: "${{ env.SCRIPT_BASE_DIR }}/bin/package/generate_emu_config-linux-${{ matrix.arch }}.tar.bz2"
+          if-no-files-found: "error"
+          retention-days: 1
+
+  build-x86:
+    name: "Linux x86"
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install Python 3.14
+        run: uv python install 3.14
+
+      - name: Build in 32-bit Debian container
+        working-directory: "${{ env.SCRIPT_BASE_DIR }}"
+        run: |
+          docker run --rm --platform linux/386 \
+            -e GITHUB_TOKEN -e GSE_RELEASE_TAG -e GSE_INCLUDE_PRERELEASES \
+            -v "$PWD:/workspace" -w /workspace \
+            i386/debian:forky-slim \
+            bash -c 'set -e; apt-get update && apt-get install -y --no-install-recommends python3.14 python3.14-venv python3.14-dev build-essential pkg-config libffi-dev libssl-dev zlib1g-dev git ca-certificates; build_args=(--platform linux --arch x86 --venv .venv-build-x86); if [ -n "${GSE_RELEASE_TAG:-}" ]; then build_args+=(--release-tag "$GSE_RELEASE_TAG"); fi; if [ "${GSE_INCLUDE_PRERELEASES:-false}" = "true" ]; then build_args+=(--include-prereleases); fi; python3.14 build_release.py "${build_args[@]}"'
+          sudo chown -R "$(id -u):$(id -g)" .
+
+      - name: Package
+        working-directory: "${{ env.SCRIPT_BASE_DIR }}"
+        run: uv run --no-project --python 3.14 python package_release.py --platform linux --arch x86
+
+      - name: Upload build package
+        uses: actions/upload-artifact@v7
+        with:
+          name: "gen_emu_cfg-Linux-x86-Release-${{ github.sha }}"
+          path: "${{ env.SCRIPT_BASE_DIR }}/bin/package/generate_emu_config-linux-x86.tar.bz2"
           if-no-files-found: "error"
           retention-days: 1
