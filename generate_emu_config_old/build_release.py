@@ -79,6 +79,8 @@ def copy_dist_assets(
             f"arch: {release_info['arch']}",
             "assets: " + ", ".join(release_info.get("assets", [])),
         ]
+        if release_info.get("config_templates"):
+            lines.append("config_templates: " + ", ".join(release_info["config_templates"]))
         (dest / "EMU_RELEASE.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     for icon_name in ("steam_default_icon_locked.jpg", "steam_default_icon_unlocked.jpg", "README.md"):

@@ -233,6 +233,8 @@ The bundled default preset includes:
 
 To create your own preset, copy `_DEFAULT/1` to `_DEFAULT/2` (or another slot) and edit the files.
 
+When a frozen release is built with the emulator payload enabled, the selected gse_fork release archive's `steam_settings.EXAMPLE/configs.*.EXAMPLE.ini` files are extracted into the staged `_DEFAULT/1/steam_settings/` and override the bundled copies, so packaged presets match the bundled emulator version. The repository copies remain the fallback for `--skip-emu-payload` builds and running the generator directly from source.
+
 ## 🔐 Authentication
 
 You can enter credentials interactively or automate them.
@@ -498,7 +500,7 @@ Build outputs are written to `bin/win-<arch>` or `bin/linux-<arch>`. Archives ar
 - Linux `x86`/`x64`: `emu-linux-release.tar.bz2` → `_DEFAULT/platform/linux-x86` and `linux-x64` (`libsteam_api.so` and Linux helper tools).
 - Linux `arm64`: `emu-linux_arm-release.tar.bz2` → `_DEFAULT/platform/linux-arm64`.
 
-The selected tag, prerelease flag and asset names are written to `EMU_RELEASE.txt` in the built package. Downloads are cached in `.cache/gse_fork_releases`; pass `--emu-cache-dir` to change it, `--seven-zip` to choose 7-Zip on Windows, or `--skip-emu-payload` to skip bundling emulator files for a local development build. `GITHUB_TOKEN`/`GH_TOKEN` is used for GitHub API requests when set. ARM64 emulator assets are currently only published in prereleases, so selecting a stable release without ARM64 assets fails with guidance to use `--include-prereleases` or `--release-tag`.
+The selected tag, prerelease flag and asset names are written to `EMU_RELEASE.txt` in the built package. The release archive's `steam_settings.EXAMPLE/configs.*.EXAMPLE.ini` templates are extracted into `_DEFAULT/1/steam_settings/` as part of the payload, so generated configs stay aligned with the selected emulator release. Downloads are cached in `.cache/gse_fork_releases`; pass `--emu-cache-dir` to change it, `--seven-zip` to choose 7-Zip on Windows, or `--skip-emu-payload` to skip bundling emulator files for a local development build. `GITHUB_TOKEN`/`GH_TOKEN` is used for GitHub API requests when set. ARM64 emulator assets are currently only published in prereleases, so selecting a stable release without ARM64 assets fails with guidance to use `--include-prereleases` or `--release-tag`.
 
 ## 🩺 Troubleshooting
 

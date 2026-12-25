@@ -74,6 +74,12 @@ _LINUX_ARCH_DIRS = {
     "x64": ("x64",),
     "arm64": ("ARM64", "arm64"),
 }
+_CONFIG_TEMPLATE_FILES = {
+    "configs.app.ini": "configs.app.EXAMPLE.ini",
+    "configs.main.ini": "configs.main.EXAMPLE.ini",
+    "configs.overlay.ini": "configs.overlay.EXAMPLE.ini",
+    "configs.user.ini": "configs.user.EXAMPLE.ini",
+}
 
 
 def _api_headers() -> dict[str, str]:
@@ -521,6 +527,41 @@ def _stage_windows_arm64(
         _create_7z(seven_zip, overlay / archive_name, [(tool, inner_name)])
 
 
+def _stage_config_templates(
+    release_archive: Path,
+    stage_root: Path,
+    work_dir: Path,
+    seven_zip: str | None = None,
+) -> list[str]:
+    wanted: dict[str, list[str]] = {}
+    for output_name, source_name in _CONFIG_TEMPLATE_FILES.items():
+        wanted[output_name] = [
+            f"release/steam_settings.EXAMPLE/{source_name}",
+            f"steam_settings.EXAMPLE/{source_name}",
+        ]
+
+    extracted = _extract_selected(release_archive, wanted, work_dir / "configs", seven_zip)
+    target_dir = stage_root / "1" / "steam_settings"
+    staged: list[str] = []
+    for output_name in _CONFIG_TEMPLATE_FILES:
+        source = extracted.get(output_name)
+        if source is None:
+            continue
+        target_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target_dir / output_name)
+        staged.append(output_name)
+
+    missing = sorted(set(_CONFIG_TEMPLATE_FILES) - set(staged))
+    if missing:
+        print(
+            f"[!] gse_fork release archive {release_archive.name} has no example templates for: "
+            + ", ".join(missing)
+            + " (keeping bundled presets for those files)",
+            flush=True,
+        )
+    return staged
+
+
 def _stage_linux(
     release_archive: Path,
     platform_arch: str,
@@ -632,6 +673,7 @@ def prepare_payload(
 
     with tempfile.TemporaryDirectory(prefix="gse_emu_stage_") as temporary:
         work_dir = Path(temporary)
+        sevenzip: str | None = None
         if platform == "windows":
             sevenzip = seven_zip or find_7zip()
             if arch in ("x86", "x64"):
@@ -643,6 +685,8 @@ def prepare_payload(
         else:
             _stage_linux(release_archive, arch, stage_root, work_dir)
 
+        config_templates = _stage_config_templates(release_archive, stage_root, work_dir, sevenzip)
+
     return {
         "repository": repository,
         "release_tag": tag,
@@ -650,4 +694,5 @@ def prepare_payload(
         "platform": platform,
         "arch": arch,
         "assets": [a["name"] for a in (release_asset, debug_asset) if a],
+        "config_templates": config_templates,
     }
