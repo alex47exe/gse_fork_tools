@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="t d">
+  <title id="t">Emulator config generator dispatch</title>
+  <desc id="d">Emulator config generator dispatch workflow schematic.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071021"/>
+      <stop offset="0.55" stop-color="#0b1a33"/>
+      <stop offset="1" stop-color="#0c2a2e"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="0.6" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#38bdf8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/></marker><marker id="m-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2dd4bf"/></marker><marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#34d399"/></marker><marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#fbbf24"/></marker><marker id="m-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#fb923c"/></marker><marker id="m-pink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f472b6"/></marker><marker id="m-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#fb7185"/></marker><marker id="m-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c084fc"/></marker><marker id="m-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#67e8f9"/></marker><marker id="m-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+  </defs>
+  <rect width="1200" height="620" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="620" rx="20" fill="url(#grid)"/>
+  <text x="36" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="url(#titleGrad)">Emulator config generator dispatch</text>
+  <text x="1164" y="40" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#94a3b8">shared inputs → module → output files</text>
+  <line x1="36" y1="54" x2="1164" y2="54" stroke="#1e3a5f" stroke-width="1.2"/>
+  <rect x="28" y="66" width="250" height="520" rx="18" fill="#071326" stroke="#1e3a5f" stroke-width="1.2" fill-opacity="0.78"/>
+<rect x="44" y="81" width="4" height="18" rx="2" fill="#38bdf8"/>
+<text x="56" y="95" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#38bdf8" text-anchor="start">SHARED INPUTS</text>
+<rect x="46" y="110" width="214" height="64" rx="12" fill="#0b1a2f" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="46" y="122" width="4" height="40" rx="2" fill="#38bdf8"/>
+<text x="62" y="134" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">App ID</text>
+<text x="62" y="155" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">appid</text>
+<rect x="46" y="188" width="214" height="64" rx="12" fill="#0b1a2f" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="46" y="200" width="4" height="40" rx="2" fill="#38bdf8"/>
+<text x="62" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">Account identity</text>
+<text x="62" y="233" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">account_name · steamid</text>
+<rect x="46" y="266" width="214" height="64" rx="12" fill="#0b1a2f" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="46" y="278" width="4" height="40" rx="2" fill="#38bdf8"/>
+<text x="62" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">Region &amp; language</text>
+<text x="62" y="311" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">language · ip_country</text>
+<rect x="46" y="344" width="214" height="64" rx="12" fill="#0b1a2f" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="46" y="356" width="4" height="40" rx="2" fill="#38bdf8"/>
+<text x="62" y="368" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">DLC list</text>
+<text x="62" y="389" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">id + name pairs</text>
+<rect x="46" y="422" width="214" height="88" rx="12" fill="#0b1a2f" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="46" y="434" width="4" height="64" rx="2" fill="#38bdf8"/>
+<text x="62" y="446" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">Achievement schema</text>
+<text x="62" y="467" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">name · displayName</text>
+<text x="62" y="485" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">description · icons · hidden</text>
+<rect x="330" y="66" width="360" height="520" rx="18" fill="#071326" stroke="#1e3a5f" stroke-width="1.2" fill-opacity="0.78"/>
+<rect x="346" y="81" width="4" height="18" rx="2" fill="#fbbf24"/>
+<text x="358" y="95" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#fbbf24" text-anchor="start">GENERATOR MODULES</text>
+<rect x="350" y="112" width="322" height="54" rx="11" fill="#0b1a2f" stroke="#38bdf8" stroke-width="1.3"/>
+<rect x="350" y="122" width="4" height="34" rx="2" fill="#38bdf8"/>
+<text x="364" y="134" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="start">CODEX — cdx_gen.py</text>
+<text x="364" y="151" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#cbd5e1" text-anchor="start">-cdx · -cdx_sc · -cdx_all</text>
+<rect x="350" y="176" width="322" height="54" rx="11" fill="#0b1a2f" stroke="#34d399" stroke-width="1.3"/>
+<rect x="350" y="186" width="4" height="34" rx="2" fill="#34d399"/>
+<text x="364" y="198" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="start">RUNE — rne_gen.py</text>
+<text x="364" y="215" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#cbd5e1" text-anchor="start">-rne · -rne_steak · -rne_sc · -rne_all</text>
+<rect x="350" y="240" width="322" height="54" rx="11" fill="#0b1a2f" stroke="#fbbf24" stroke-width="1.3"/>
+<rect x="350" y="250" width="4" height="34" rx="2" fill="#fbbf24"/>
+<text x="364" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="start">TENOKE — tnk_gen.py</text>
+<text x="364" y="279" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#cbd5e1" text-anchor="start">-tenoke / -tnk</text>
+<rect x="350" y="304" width="322" height="54" rx="11" fill="#0b1a2f" stroke="#c084fc" stroke-width="1.3"/>
+<rect x="350" y="314" width="4" height="34" rx="2" fill="#c084fc"/>
+<text x="364" y="326" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="start">OnlineFix — onlinefix_gen.py</text>
+<text x="364" y="343" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#cbd5e1" text-anchor="start">-onlinefix / -onfix</text>
+<rect x="350" y="368" width="322" height="54" rx="11" fill="#0b1a2f" stroke="#fb7185" stroke-width="1.3"/>
+<rect x="350" y="378" width="4" height="34" rx="2" fill="#fb7185"/>
+<text x="364" y="390" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="start">ALI213 — ali213_gen.py</text>
+<text x="364" y="407" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#cbd5e1" text-anchor="start">-ali213</text>
+<rect x="350" y="432" width="322" height="54" rx="11" fill="#0b1a2f" stroke="#fbbf24" stroke-width="1.3"/>
+<rect x="350" y="442" width="4" height="34" rx="2" fill="#fbbf24"/>
+<text x="364" y="454" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="start">CreamAPI — creamapi_gen.py</text>
+<text x="364" y="471" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#cbd5e1" text-anchor="start">-creamapi / -cream</text>
+<rect x="350" y="496" width="322" height="54" rx="11" fill="#0b1a2f" stroke="#67e8f9" stroke-width="1.3"/>
+<rect x="350" y="506" width="4" height="34" rx="2" fill="#67e8f9"/>
+<text x="364" y="518" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="start">SmokeAPI v4 / v5 — smoke_gen.py</text>
+<text x="364" y="535" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#cbd5e1" text-anchor="start">-smokeapi · -smoke · -smoke_all</text>
+<rect x="730" y="66" width="442" height="520" rx="18" fill="#071326" stroke="#1e3a5f" stroke-width="1.2" fill-opacity="0.78"/>
+<rect x="746" y="81" width="4" height="18" rx="2" fill="#2dd4bf"/>
+<text x="758" y="95" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#2dd4bf" text-anchor="start">steam_misc/extra_crk/</text>
+<rect x="750" y="112" width="402" height="54" rx="11" fill="#0b1a2f" stroke="#38bdf8" stroke-width="1.3"/>
+<rect x="750" y="122" width="4" height="34" rx="2" fill="#38bdf8"/>
+<text x="764" y="134" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="start">CODEX</text>
+<text x="764" y="151" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#cbd5e1" text-anchor="start">CODEX/steam_emu.ini · SteamClient/steam_emu.ini</text>
+<rect x="750" y="176" width="402" height="54" rx="11" fill="#0b1a2f" stroke="#34d399" stroke-width="1.3"/>
+<rect x="750" y="186" width="4" height="34" rx="2" fill="#34d399"/>
+<text x="764" y="198" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="start">RUNE</text>
+<text x="764" y="215" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#cbd5e1" text-anchor="start">steam_emu.ini · Steakclient/steak_emu.ini · SteamClient/</text>
+<rect x="750" y="240" width="402" height="54" rx="11" fill="#0b1a2f" stroke="#fbbf24" stroke-width="1.3"/>
+<rect x="750" y="250" width="4" height="34" rx="2" fill="#fbbf24"/>
+<text x="764" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="start">TENOKE</text>
+<text x="764" y="279" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#cbd5e1" text-anchor="start">TENOKE/tenoke.ini</text>
+<rect x="750" y="304" width="402" height="54" rx="11" fill="#0b1a2f" stroke="#c084fc" stroke-width="1.3"/>
+<rect x="750" y="314" width="4" height="34" rx="2" fill="#c084fc"/>
+<text x="764" y="326" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="start">OnlineFix</text>
+<text x="764" y="343" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#cbd5e1" text-anchor="start">OnlineFix/OnlineFix.ini</text>
+<rect x="750" y="368" width="402" height="54" rx="11" fill="#0b1a2f" stroke="#fb7185" stroke-width="1.3"/>
+<rect x="750" y="378" width="4" height="34" rx="2" fill="#fb7185"/>
+<text x="764" y="390" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="start">ALI213</text>
+<text x="764" y="407" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#cbd5e1" text-anchor="start">ALI213/SteamConfig.ini</text>
+<rect x="750" y="432" width="402" height="54" rx="11" fill="#0b1a2f" stroke="#fbbf24" stroke-width="1.3"/>
+<rect x="750" y="442" width="4" height="34" rx="2" fill="#fbbf24"/>
+<text x="764" y="454" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="start">CreamAPI</text>
+<text x="764" y="471" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#cbd5e1" text-anchor="start">CreamAPI/cream_api.ini</text>
+<rect x="750" y="496" width="402" height="54" rx="11" fill="#0b1a2f" stroke="#67e8f9" stroke-width="1.3"/>
+<rect x="750" y="506" width="4" height="34" rx="2" fill="#67e8f9"/>
+<text x="764" y="518" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="start">SmokeAPI / Smoke</text>
+<text x="764" y="535" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#cbd5e1" text-anchor="start">SmokeAPI.config.json · smoke.config.zon</text>
+<path d="M 260 142 H 300" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+<circle cx="260" cy="142" r="3" fill="#38bdf8"/>
+<path d="M 260 220 H 300" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+<circle cx="260" cy="220" r="3" fill="#38bdf8"/>
+<path d="M 260 298 H 300" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+<circle cx="260" cy="298" r="3" fill="#38bdf8"/>
+<path d="M 260 376 H 300" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+<circle cx="260" cy="376" r="3" fill="#38bdf8"/>
+<path d="M 260 466 H 300" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+<circle cx="260" cy="466" r="3" fill="#38bdf8"/>
+<path d="M 300 142 V 523" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+<path d="M 300 139 H 350" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-blue)"/>
+<path d="M 300 203 H 350" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-blue)"/>
+<path d="M 300 267 H 350" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-blue)"/>
+<path d="M 300 331 H 350" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-blue)"/>
+<path d="M 300 395 H 350" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-blue)"/>
+<path d="M 300 459 H 350" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-blue)"/>
+<path d="M 300 523 H 350" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-blue)"/>
+<path d="M 672 139 H 750" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-blue)"/>
+<path d="M 672 203 H 750" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-green)"/>
+<path d="M 672 267 H 750" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-amber)"/>
+<path d="M 672 331 H 750" fill="none" stroke="#c084fc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-purple)"/>
+<path d="M 672 395 H 750" fill="none" stroke="#fb7185" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-rose)"/>
+<path d="M 672 459 H 750" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-amber)"/>
+<path d="M 672 523 H 750" fill="none" stroke="#67e8f9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-cyan)"/>
+</svg>

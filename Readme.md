@@ -30,69 +30,9 @@ An actively maintained fork of [Detanup01/gbe_fork_tools](https://github.com/Det
 
 ## 🗺️ How it works
 
-```mermaid
-flowchart TB
-    subgraph INPUT [1. Input and authentication]
-        CLI["generate_emu_config<br/>switches + App IDs"] --> PARSE["Parse arguments<br/>output mode, preset, skip flags, feature switches"]
-        PARSE --> AUTH{"Credentials source?"}
-        AUTH -->|"my_login.txt / env vars / saved token"| LOGIN["Steam WebSocket CM login<br/>port 443, retries on EResult.Fail"]
-        AUTH -->|"-anon"| ANON["Anonymous session<br/>limited Steam data"]
-    end
-
-    subgraph DATA [2. Steam metadata and media lookup]
-        PRODUCT["App details<br/>name, icon/logo, launch config, UFS, cloud dirs"]
-        DEPOTS["Depots and branches<br/>DLC names, build ID, supported languages"]
-        STATS["Achievement schema and stats<br/>achievement image names"]
-        UGC["Controller VDF configs<br/>inventory items"]
-        MEDIA["Media catalogue<br/>artwork, screenshots, videos, SCX"]
-    end
-
-    subgraph BUILD [3. Config assembly and optional outputs]
-        PRESET["Copy preset chain<br/>_DEFAULT/0 → selected preset → optional _DEFAULT/&lt;appid&gt;"]
-        SETTINGS["Write steam_settings/<br/>configs.*.ini, achievements.json, stats.json, items.json, controller/, depots.txt, branches.json"]
-        EXTRA["Optional emulator configs<br/>CODEX, RUNE, TENOKE, OnlineFix, ALI213, CreamAPI, SmokeAPI/Smoke"]
-        DOWNLOADS["Optional media downloads<br/>-img, -scr, -vids_low/-vids_max, -scx"]
-        ACW["Optional Achievement Watcher archive<br/>-acw"]
-    end
-
-    subgraph RESULT [4. Output package]
-        OUT["_OUTPUT/&lt;appid&gt;/<br/>steam_settings/ + steam_misc/"]
-    end
-
-    LOGIN --> PRODUCT
-    LOGIN --> DEPOTS
-    LOGIN --> STATS
-    LOGIN --> UGC
-    LOGIN --> MEDIA
-    ANON -.->|"limited"| PRODUCT
-    ANON -.->|"limited"| DEPOTS
-    PRODUCT --> PRESET
-    PRESET --> SETTINGS
-    DEPOTS --> SETTINGS
-    STATS --> SETTINGS
-    UGC --> SETTINGS
-    PRODUCT --> EXTRA
-    DEPOTS --> EXTRA
-    STATS --> EXTRA
-    MEDIA --> DOWNLOADS
-    STATS --> ACW
-    PARSE -.->|"-cdx / -rne / -tenoke / -onlinefix / -emu_all"| EXTRA
-    PARSE -.->|"-img / -scr / -vids / -scx"| DOWNLOADS
-    PARSE -.->|"-acw"| ACW
-    SETTINGS --> OUT
-    EXTRA --> OUT
-    DOWNLOADS --> OUT
-    ACW --> OUT
-
-    classDef input fill:#e3f2fd,stroke:#1565c0,color:#0d47a1;
-    classDef data fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20;
-    classDef build fill:#fff3e0,stroke:#ef6c00,color:#e65100;
-    classDef out fill:#f3e5f5,stroke:#6a1b9a,color:#4a148c;
-    class CLI,PARSE,AUTH,LOGIN,ANON input;
-    class PRODUCT,DEPOTS,STATS,UGC,MEDIA data;
-    class PRESET,SETTINGS,EXTRA,DOWNLOADS,ACW build;
-    class OUT out;
-```
+<p align="center">
+  <img src="assets/flow-overview.svg" alt="GSE Fork Tools workflow overview" width="100%">
+</p>
 
 At a high level, `generate_emu_config`:
 
@@ -117,7 +57,7 @@ At a high level, `generate_emu_config`:
 | [`generate_emu_config_old/search_engines_scraper/`](./generate_emu_config_old/search_engines_scraper) | Google/Bing fallback scraper used by app ID search. |
 | [`generate_emu_config_old/steam_id_converter/`](./generate_emu_config_old/steam_id_converter) | SteamID conversion helper. |
 | [`generate_emu_config_old/README.md`](./generate_emu_config_old/README.md) | Full usage guide: switches, presets, authentication, output layout, generated defaults and troubleshooting. |
-| [`assets/`](./assets) | Original SVG banner, logo and emulator glyph icons used by the READMEs. |
+| [`assets/`](./assets) | Original SVG banner, logo, emulator glyph icons and workflow diagrams used by the READMEs. |
 
 ## 🧩 Emulator and DLC-unlocker configs
 
@@ -301,7 +241,7 @@ Build outputs are written under `generate_emu_config_old/bin/win` or `bin/linux`
 ## 🙏 Credits
 
 - Original `generate_emu_config` and Goldberg emulator work: Mr_Goldberg and contributors.
-- README banner, logo and emulator glyph icons are original SVG assets in [`assets/`](./assets).
+- README banner, logo, emulator glyph icons and workflow diagrams are original SVG assets in [`assets/`](./assets).
 - Upstream tools repository: [Detanup01/gbe_fork_tools](https://github.com/Detanup01/gbe_fork_tools).
 - Windows icon by [FroyoShark](https://www.iconarchive.com/artist/froyoshark.html), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - See [LICENSE](./LICENSE) and component-specific license files for details.

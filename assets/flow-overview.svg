@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="t d">
+  <title id="t">GSE Fork Tools · workflow overview</title>
+  <desc id="d">GSE Fork Tools · workflow overview workflow schematic.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071021"/>
+      <stop offset="0.55" stop-color="#0b1a33"/>
+      <stop offset="1" stop-color="#0c2a2e"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="0.6" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#38bdf8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/></marker><marker id="m-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2dd4bf"/></marker><marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#34d399"/></marker><marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#fbbf24"/></marker><marker id="m-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#fb923c"/></marker><marker id="m-pink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f472b6"/></marker><marker id="m-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#fb7185"/></marker><marker id="m-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c084fc"/></marker><marker id="m-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#67e8f9"/></marker><marker id="m-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+  </defs>
+  <rect width="1200" height="800" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="800" rx="20" fill="url(#grid)"/>
+  <text x="36" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="url(#titleGrad)">GSE Fork Tools · workflow overview</text>
+  <text x="1164" y="40" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#94a3b8">generate_emu_config_old</text>
+  <line x1="36" y1="54" x2="1164" y2="54" stroke="#1e3a5f" stroke-width="1.2"/>
+  <rect x="28" y="66" width="228" height="704" rx="18" fill="#071326" stroke="#1e3a5f" stroke-width="1.2" fill-opacity="0.78"/>
+<rect x="44" y="81" width="4" height="18" rx="2" fill="#38bdf8"/>
+<text x="56" y="95" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#38bdf8" text-anchor="start">1 · INPUT &amp; AUTH</text>
+<rect x="46" y="116" width="192" height="70" rx="12" fill="#0b1a2f" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="46" y="128" width="4" height="46" rx="2" fill="#38bdf8"/>
+<text x="62" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">CLI input</text>
+<text x="62" y="161" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">switches + App IDs</text>
+<rect x="46" y="214" width="192" height="88" rx="12" fill="#0b1a2f" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="46" y="226" width="4" height="64" rx="2" fill="#38bdf8"/>
+<text x="62" y="238" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">Parse arguments</text>
+<text x="62" y="259" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">output mode · preset</text>
+<text x="62" y="277" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">skip flags · feature flags</text>
+<rect x="46" y="330" width="192" height="70" rx="12" fill="#0b1a2f" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="46" y="342" width="4" height="46" rx="2" fill="#38bdf8"/>
+<text x="62" y="354" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">Authentication</text>
+<text x="62" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">credentials or -anon</text>
+<rect x="46" y="436" width="192" height="94" rx="12" fill="#0b1a2f" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="46" y="448" width="4" height="70" rx="2" fill="#38bdf8"/>
+<text x="62" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">Steam WebSocket CM</text>
+<text x="62" y="481" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">port 443 · EResult retries</text>
+<text x="62" y="499" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">my_login / env / token</text>
+<rect x="46" y="590" width="192" height="70" rx="12" fill="#0b1a2f" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="46" y="602" width="4" height="46" rx="2" fill="#38bdf8"/>
+<text x="62" y="614" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">Anonymous session</text>
+<text x="62" y="635" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">limited Steam data</text>
+<path d="M 142 186 V 214" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-blue)"/>
+<path d="M 142 302 V 330" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-blue)"/>
+<path d="M 120 400 V 436" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-blue)"/>
+<path d="M 238 365 H 247 V 625 H 238" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" stroke-dasharray="6 5" marker-end="url(#m-blue)"/>
+<text x="250" y="500" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#38bdf8" text-anchor="start" transform="rotate(90 250 500)">-anon</text>
+<rect x="286" y="66" width="286" height="704" rx="18" fill="#071326" stroke="#1e3a5f" stroke-width="1.2" fill-opacity="0.78"/>
+<rect x="302" y="81" width="4" height="18" rx="2" fill="#2dd4bf"/>
+<text x="314" y="95" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#2dd4bf" text-anchor="start">2 · STEAM LOOKUP</text>
+<rect x="304" y="112" width="250" height="94" rx="12" fill="#0b1a2f" stroke="#2dd4bf" stroke-width="1.4"/>
+<rect x="304" y="124" width="4" height="70" rx="2" fill="#2dd4bf"/>
+<text x="320" y="136" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">Product &amp; app details</text>
+<text x="320" y="157" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">names · icons · logos</text>
+<text x="320" y="175" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">launch config · UFS · cloud dirs</text>
+<rect x="304" y="236" width="250" height="94" rx="12" fill="#0b1a2f" stroke="#2dd4bf" stroke-width="1.4"/>
+<rect x="304" y="248" width="4" height="70" rx="2" fill="#2dd4bf"/>
+<text x="320" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">Depots &amp; DLC</text>
+<text x="320" y="281" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">DLC names · branches</text>
+<text x="320" y="299" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">build ID · supported languages</text>
+<rect x="304" y="360" width="250" height="94" rx="12" fill="#0b1a2f" stroke="#2dd4bf" stroke-width="1.4"/>
+<rect x="304" y="372" width="4" height="70" rx="2" fill="#2dd4bf"/>
+<text x="320" y="384" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">Achievements &amp; stats</text>
+<text x="320" y="405" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">schema from public owners</text>
+<text x="320" y="423" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">icons · localized text</text>
+<rect x="304" y="484" width="250" height="94" rx="12" fill="#0b1a2f" stroke="#2dd4bf" stroke-width="1.4"/>
+<rect x="304" y="496" width="4" height="70" rx="2" fill="#2dd4bf"/>
+<text x="320" y="508" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">Controller &amp; inventory</text>
+<text x="320" y="529" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">controller VDF configs</text>
+<text x="320" y="547" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">inventory item definitions</text>
+<rect x="304" y="608" width="250" height="94" rx="12" fill="#0b1a2f" stroke="#2dd4bf" stroke-width="1.4"/>
+<rect x="304" y="620" width="4" height="70" rx="2" fill="#2dd4bf"/>
+<text x="320" y="632" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">Media catalogue</text>
+<text x="320" y="653" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">artwork · screenshots</text>
+<text x="320" y="671" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">videos · SCX images</text>
+<path d="M 238 483 H 272" fill="none" stroke="#2dd4bf" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+<path d="M 272 159 V 655" fill="none" stroke="#2dd4bf" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+<path d="M 272 159 H 304" fill="none" stroke="#2dd4bf" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-teal)"/>
+<circle cx="272" cy="159" r="3" fill="#2dd4bf"/>
+<path d="M 272 283 H 304" fill="none" stroke="#2dd4bf" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-teal)"/>
+<circle cx="272" cy="283" r="3" fill="#2dd4bf"/>
+<path d="M 272 407 H 304" fill="none" stroke="#2dd4bf" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-teal)"/>
+<circle cx="272" cy="407" r="3" fill="#2dd4bf"/>
+<path d="M 272 531 H 304" fill="none" stroke="#2dd4bf" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-teal)"/>
+<circle cx="272" cy="531" r="3" fill="#2dd4bf"/>
+<path d="M 272 655 H 304" fill="none" stroke="#2dd4bf" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-teal)"/>
+<circle cx="272" cy="655" r="3" fill="#2dd4bf"/>
+<path d="M 238 625 H 263 V 159 H 304" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" stroke-dasharray="6 5" marker-end="url(#m-blue)"/>
+<circle cx="272" cy="483" r="3" fill="#2dd4bf"/>
+<rect x="612" y="66" width="350" height="704" rx="18" fill="#071326" stroke="#1e3a5f" stroke-width="1.2" fill-opacity="0.78"/>
+<rect x="628" y="81" width="4" height="18" rx="2" fill="#fbbf24"/>
+<text x="640" y="95" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#fbbf24" text-anchor="start">3 · BUILD &amp; ENRICH</text>
+<rect x="632" y="112" width="310" height="82" rx="12" fill="#0b1a2f" stroke="#fbbf24" stroke-width="1.4"/>
+<rect x="632" y="124" width="4" height="58" rx="2" fill="#fbbf24"/>
+<text x="648" y="136" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">Copy preset chain</text>
+<text x="648" y="157" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">_DEFAULT/0 → selected preset</text>
+<text x="648" y="175" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">optional per-app override</text>
+<rect x="632" y="222" width="310" height="106" rx="12" fill="#0b1a2f" stroke="#fbbf24" stroke-width="1.4"/>
+<rect x="632" y="234" width="4" height="82" rx="2" fill="#fbbf24"/>
+<text x="648" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">Write steam_settings/</text>
+<text x="648" y="267" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">configs · achievements · stats · items</text>
+<text x="648" y="285" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">controller · depots · branches · img</text>
+<rect x="632" y="356" width="310" height="118" rx="12" fill="#0b1a2f" stroke="#fbbf24" stroke-width="1.4"/>
+<rect x="632" y="368" width="4" height="94" rx="2" fill="#fbbf24"/>
+<text x="648" y="380" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">Extra config generators</text>
+<text x="648" y="401" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">CODEX · RUNE · TENOKE · OnlineFix</text>
+<text x="648" y="419" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">ALI213 · CreamAPI · SmokeAPI/Smoke</text>
+<text x="648" y="437" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="400" fill="#fbbf24" text-anchor="start">switches: -cdx -rne -tenoke -onlinefix -emu_all</text>
+<rect x="632" y="504" width="310" height="96" rx="12" fill="#0b1a2f" stroke="#fbbf24" stroke-width="1.4"/>
+<rect x="632" y="516" width="4" height="72" rx="2" fill="#fbbf24"/>
+<text x="648" y="528" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">Optional media downloads</text>
+<text x="648" y="549" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">-img · -scr · -vids_low/-vids_max</text>
+<text x="648" y="567" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">-scx</text>
+<rect x="632" y="628" width="310" height="86" rx="12" fill="#0b1a2f" stroke="#fbbf24" stroke-width="1.4"/>
+<rect x="632" y="640" width="4" height="62" rx="2" fill="#fbbf24"/>
+<text x="648" y="652" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">Achievement Watcher</text>
+<text x="648" y="673" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">-acw → extra_acw.zip</text>
+<path d="M 554 159 H 592" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+<circle cx="554" cy="159" r="3" fill="#fbbf24"/>
+<path d="M 554 283 H 592" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+<circle cx="554" cy="283" r="3" fill="#fbbf24"/>
+<path d="M 554 407 H 592" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+<circle cx="554" cy="407" r="3" fill="#fbbf24"/>
+<path d="M 554 531 H 592" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+<circle cx="554" cy="531" r="3" fill="#fbbf24"/>
+<path d="M 592 159 V 563" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+<path d="M 592 563 H 632" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-amber)"/>
+<path d="M 592 407 V 671 H 632" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-amber)"/>
+<path d="M 592 283 C 602 283 602 275 632 275" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-amber)"/>
+<path d="M 554 655 C 598 655 598 552 632 552" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-amber)"/>
+<path d="M 787 194 V 222" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-amber)"/>
+<rect x="992" y="66" width="180" height="704" rx="18" fill="#071326" stroke="#1e3a5f" stroke-width="1.2" fill-opacity="0.78"/>
+<rect x="1008" y="81" width="4" height="18" rx="2" fill="#c084fc"/>
+<text x="1020" y="95" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#c084fc" text-anchor="start">4 · OUTPUT</text>
+<rect x="1012" y="222" width="140" height="460" rx="12" fill="#0b1a2f" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="1012" y="234" width="4" height="436" rx="2" fill="#c084fc"/>
+<text x="1028" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="start">_OUTPUT/</text>
+<text x="1028" y="267" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#cbd5e1" text-anchor="start">&lt;appid&gt;/</text>
+<text x="1028" y="285" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#cbd5e1" text-anchor="start"></text>
+<text x="1028" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#cbd5e1" text-anchor="start">steam_settings/</text>
+<text x="1028" y="321" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#cbd5e1" text-anchor="start">steam_misc/</text>
+<text x="1028" y="339" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#cbd5e1" text-anchor="start"></text>
+<text x="1028" y="357" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#cbd5e1" text-anchor="start">extra_crk/</text>
+<text x="1028" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#cbd5e1" text-anchor="start">extra_acw/</text>
+<path d="M 942 275 H 1012" fill="none" stroke="#c084fc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-purple)"/>
+<path d="M 942 415 H 1012" fill="none" stroke="#c084fc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-purple)"/>
+<path d="M 942 552 H 1012" fill="none" stroke="#c084fc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-purple)"/>
+<path d="M 942 671 H 1012" fill="none" stroke="#c084fc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-purple)"/>
+</svg>

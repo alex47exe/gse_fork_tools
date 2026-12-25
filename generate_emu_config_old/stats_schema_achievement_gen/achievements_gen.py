@@ -9,6 +9,78 @@ STAT_TYPE_INT = '1'
 STAT_TYPE_FLOAT = '2'
 STAT_TYPE_AVGRATE = '3'
 STAT_TYPE_BITS = '4'
+STAT_TYPE_GROUP_ACHIEVEMENTS = '5'
+
+_SCHEMA_TYPE_BY_ID = {
+    1: 'INT',
+    2: 'FLOAT',
+    3: 'AVGRATE',
+    4: 'ACHIEVEMENTS',
+    5: 'GROUPACHIEVEMENTS',
+}
+_SCHEMA_TYPE_BY_NAME = {v: v for v in _SCHEMA_TYPE_BY_ID.values()}
+_SCHEMA_TYPE_MAP = {}
+for _id, _name in _SCHEMA_TYPE_BY_ID.items():
+    _SCHEMA_TYPE_MAP[_id] = _name
+    _SCHEMA_TYPE_MAP[str(_id)] = _name
+
+
+def _schema_stat_type(stat: dict) -> str:
+    for key in ('type', 'type_int'):
+        raw = stat.get(key)
+        if isinstance(raw, str):
+            value = raw.strip().upper()
+            if value in _SCHEMA_TYPE_BY_NAME:
+                return _SCHEMA_TYPE_BY_NAME[value]
+            if value in _SCHEMA_TYPE_MAP:
+                return _SCHEMA_TYPE_MAP[value]
+        elif isinstance(raw, int) and not isinstance(raw, bool):
+            mapped = _SCHEMA_TYPE_MAP.get(raw)
+            if mapped:
+                return mapped
+    raw = stat.get('type', '')
+    return raw.strip().upper() if isinstance(raw, str) else ''
+
+
+def _as_int(value, fallback: int = 0) -> int:
+    try:
+        return int(float(value))
+    except (TypeError, ValueError):
+        return fallback
+
+
+def generate_steamhunters_groups(appid: int, config_directory: str) -> bool:
+    """Fetch raw SteamHunters achievement groups and write pretty-printed JSON."""
+    import urllib.request
+
+    url = f"https://steamhunters.com/api/GetAchievementGroups/v1?appid={appid}"
+    req = urllib.request.Request(url, headers={
+        "Accept": "application/json",
+        "X-Requested-With": "Steam",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                      "(KHTML, like Gecko) Chrome/89.0.142.86 Safari/537.36",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=20) as response:
+            data = json.loads(response.read().decode("utf-8"))
+    except Exception as e:
+        print(f"[?] Couldn't retrieve SteamHunters groups for appid {appid}: {e}")
+        return False
+
+    groups = data.get("groups") if isinstance(data, dict) else None
+    if not isinstance(groups, list) or not groups:
+        print(f"[?] No SteamHunters achievement groups for appid {appid}")
+        return False
+
+    if not os.path.exists(config_directory):
+        os.makedirs(config_directory)
+    out_path = os.path.join(config_directory, "achievements.sh.json")
+    with open(out_path, 'wt', encoding='utf-8') as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+        f.write('\n')
+    print(f"[+] Found {len(groups)} SteamHunters achievement group(s) --- writing to <OUT_DIR>\\steam_settings\\achievements.sh.json")
+    return True
+
 
 def generate_stats_achievements(
         schema, config_directory
@@ -17,59 +89,76 @@ def generate_stats_achievements(
     # print(schema)
     achievements_out : list[dict] = []
     stats_out : list[dict] = []
+    groups_out : list[dict] = []
+    schema_appid = next(iter(schema), None)
 
     for appid in schema:
         sch = schema[appid]
-        stat_info = sch['stats']
+        stat_info = sch.get('stats', {})
+        group_members: dict[str, list[str]] = {}
         for s in stat_info:
             stat = stat_info[s]
-            if stat['type'] == STAT_TYPE_BITS or stat['type'] == 'ACHIEVEMENTS':
-                achs = stat['bits']
+            gtype = _schema_stat_type(stat)
+            if gtype in ('ACHIEVEMENTS', 'GROUPACHIEVEMENTS'):
+                achs = stat.get('bits', {})
                 for ach_num in achs:
                     out = {}
                     ach = achs[ach_num]
                     out['hidden'] = 0
-                    for x in ach['display']:
-                        value = ach['display'][x]
-                        if f'{x}'.lower() == 'name':
-                            x = 'displayName'
-                            if isinstance(value, dict):
-                                value = {k: str(v) for k, v in value.items()}
-                            else:
-                                value = str(value)
-                        elif f'{x}'.lower() == 'desc':
-                            x = 'description'
-                            if isinstance(value, dict):
-                                value = {k: str(v) for k, v in value.items()}
-                            else:
-                                value = str(value)
-                        elif x == 'Hidden' or f'{x}'.lower() == 'hidden':
-                            x = 'hidden'
-                            try:
-                                value = int(value)
-                            except Exception as e:
-                                pass
-                        out[x] = value
+                    display = ach.get('display', {})
+                    if isinstance(display, dict):
+                        for x in display:
+                            value = display[x]
+                            if f'{x}'.lower() == 'name':
+                                x = 'displayName'
+                                if isinstance(value, dict):
+                                    value = {k: str(v) for k, v in value.items()}
+                                else:
+                                    value = str(value)
+                            elif f'{x}'.lower() == 'desc':
+                                x = 'description'
+                                if isinstance(value, dict):
+                                    value = {k: str(v) for k, v in value.items()}
+                                else:
+                                    value = str(value)
+                            elif x == 'Hidden' or f'{x}'.lower() == 'hidden':
+                                x = 'hidden'
+                                try:
+                                    value = int(value)
+                                except Exception:
+                                    pass
+                            out[x] = value
+                    out.setdefault('displayName', '')
+                    out.setdefault('description', '')
                     out['name'] = ach['name']
-                    if 'progress' in ach:
-                        out['progress'] = ach['progress']
-                        if 'min_val' in out['progress']:
-                            out['progress']['min_val'] = str(out['progress']['min_val'])
-                        if 'max_val' in out['progress']:
-                            out['progress']['max_val'] = str(out['progress']['max_val'])
+                    out['_group'] = str(s)
+                    out['_bit'] = str(ach_num)
+                    if 'groupid' in ach:
+                        group_members.setdefault(str(ach['groupid']), []).append(ach['name'])
+                    if 'progress' in ach and isinstance(ach['progress'], dict):
+                        progress = copy.deepcopy(ach['progress'])
+                        if 'min_val' in progress:
+                            progress['min_val'] = str(progress['min_val'])
+                        if 'max_val' in progress:
+                            progress['max_val'] = str(progress['max_val'])
+                        value_node = progress.get('value')
+                        if isinstance(value_node, dict):
+                            value_node.setdefault('operation', 'statvalue')
+                        out['progress'] = progress
                     achievements_out += [out]
             else:
                 out = {}
                 out['default'] = '0'
                 out['global'] = '0'
-                out['name'] = stat['name']
+                out['name'] = stat.get('name', 'stat_%s' % s)
+                out['_group'] = str(s)
                 if 'min' in stat:
                     out['min'] = stat['min']
-                if stat['type'] == STAT_TYPE_INT or stat['type'] == 'INT':
+                if gtype == 'INT':
                     out['type'] = 'int'
-                elif stat['type'] == STAT_TYPE_FLOAT or stat['type'] == 'FLOAT':
+                elif gtype == 'FLOAT':
                     out['type'] = 'float'
-                elif stat['type'] == STAT_TYPE_AVGRATE or stat['type'] == 'AVGRATE':
+                elif gtype == 'AVGRATE':
                     out['type'] = 'avgrate'
                 if 'Default' in stat:
                     out['default'] = stat['Default']
@@ -80,27 +169,50 @@ def generate_stats_achievements(
 
             # print(stat_info[s])
 
+        groups_node = sch.get('groups', {})
+        if isinstance(groups_node, dict):
+            for gid, gval in groups_node.items():
+                if not isinstance(gval, dict):
+                    continue
+                entry = {
+                    'groupid': str(gid),
+                    'name': gval.get('name', ''),
+                    'order': _as_int(gval.get('order', gid if str(gid).isdigit() else 0), 0),
+                    'achievementApiNames': group_members.get(str(gid), []),
+                }
+                if 'dlcappid' in gval:
+                    dlc_appid = _as_int(gval['dlcappid'], 0)
+                    if dlc_appid > 0:
+                        entry['dlcappid'] = dlc_appid
+                groups_out.append(entry)
+
+    def _group_sort_key(group: dict):
+        gid = group['groupid']
+        if gid.isdigit():
+            return (group.get('order', 0), 0, int(gid))
+        return (group.get('order', 0), 1, gid)
+
+    groups_out.sort(key=_group_sort_key)
     copy_default_unlocked_img = False
     copy_default_locked_img = False
     output_ach = copy.deepcopy(achievements_out)
     for out_ach in output_ach:
         icon = out_ach.get("icon", None)
         if icon:
-            out_ach["icon"] = f"img/{icon}"
+            icon = f"{icon}"
+            out_ach["icon"] = icon if icon.startswith("img/") else f"img/{icon}"
         else:
             out_ach["icon"] = r'img/steam_default_icon_unlocked.jpg'
             copy_default_unlocked_img = True
 
-        icon_gray = out_ach.get("icon_gray", None)
+        icon_gray = out_ach.get("icon_gray", None) or out_ach.get("icongray", None)
         if icon_gray:
-            out_ach["icon_gray"] = f"img/{icon_gray}"
+            icon_gray = f"{icon_gray}"
+            out_ach["icon_gray"] = icon_gray if icon_gray.startswith("img/") else f"img/{icon_gray}"
+            out_ach.pop("icongray", None)
         else:
             out_ach["icon_gray"] = r'img/steam_default_icon_locked.jpg'
             copy_default_locked_img = True
-
-        icongray = out_ach.get("icongray", None)
-        if icongray:
-            out_ach["icongray"] = f"{icongray}"
 
     output_stats : list[str] = []
     for s in stats_out:
@@ -147,6 +259,21 @@ def generate_stats_achievements(
             print(f"[ ] Found {len(output_stats)} stats --- writing to <OUT_DIR>\\steam_settings\\stats.json'")
     else:
         print(f"[?] No stats found - skip creating <OUT_DIR>\\steam_settings\\stats.json")
+
+    sets_path = os.path.join(config_directory, "achievements.sets.json")
+    sh_path = os.path.join(config_directory, "achievements.sh.json")
+    if groups_out:
+        with open(sets_path, 'wt', encoding='utf-8') as f:
+            json.dump(groups_out, f, indent=2, ensure_ascii=False)
+            f.write('\n')
+        print(f"[+] Found {len(groups_out)} native achievement group(s) --- writing to <OUT_DIR>\\steam_settings\\achievements.sets.json")
+        if os.path.exists(sh_path):
+            os.remove(sh_path)
+    else:
+        if os.path.exists(sets_path):
+            os.remove(sets_path)
+        if schema_appid is not None and str(schema_appid).isdigit():
+            generate_steamhunters_groups(int(schema_appid), config_directory)
 
     return (achievements_out, stats_out,
             copy_default_unlocked_img, copy_default_locked_img)

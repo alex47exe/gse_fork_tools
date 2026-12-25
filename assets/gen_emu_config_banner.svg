@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-labelledby="bannerTitle bannerDesc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="bannerTitle bannerDesc">
   <title id="bannerTitle">generate_emu_config</title>
-  <desc id="bannerDesc">Banner for the generate_emu_config CLI from GSE Fork Tools.</desc>
+  <desc id="bannerDesc">Banner for generate_emu_config summarizing overhaul, improvements, additions and fixes.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#06101e"/>
@@ -21,12 +21,12 @@
     </pattern>
   </defs>
 
-  <rect width="1200" height="220" rx="20" fill="url(#bg)"/>
-  <rect width="1200" height="220" rx="20" fill="url(#grid)"/>
+  <rect width="1200" height="400" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="400" rx="20" fill="url(#grid)"/>
   <circle cx="1080" cy="0" r="120" fill="#0ea5e9" fill-opacity="0.12"/>
-  <circle cx="760" cy="240" r="120" fill="#2dd4bf" fill-opacity="0.08"/>
+  <circle cx="760" cy="420" r="135" fill="#2dd4bf" fill-opacity="0.08"/>
 
-  <g transform="translate(56 54)">
+  <g transform="translate(48 32)">
     <rect width="112" height="112" rx="26" fill="#071426" stroke="url(#accent)" stroke-width="3"/>
     <path d="M25 40 L43 56 L25 72" fill="none" stroke="#5eead4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M51 40 H87" fill="none" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round"/>
@@ -34,31 +34,60 @@
     <circle cx="87" cy="72" r="5" fill="#2dd4bf"/>
   </g>
 
-  <text x="204" y="95" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="-0.5" fill="url(#titleGrad)">generate_emu_config</text>
-  <text x="206" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#cbd5e1">Preset-based GSE/Goldberg config generator &amp; metadata toolkit</text>
+  <text x="184" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.5" fill="url(#titleGrad)">generate_emu_config</text>
+  <text x="186" y="114" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" fill="#cbd5e1">Preset-based GSE/Goldberg generator · metadata · media · emulator profiles</text>
 
-  <g font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#dbeafe">
-    <rect x="206" y="156" width="144" height="30" rx="15" fill="#0d2740" stroke="#0ea5e9" stroke-opacity="0.55"/>
-    <text x="278" y="176" text-anchor="middle">steam_settings</text>
-    <rect x="362" y="156" width="132" height="30" rx="15" fill="#0d2735" stroke="#14b8a6" stroke-opacity="0.55"/>
-    <text x="428" y="176" text-anchor="middle">achievements</text>
-    <rect x="506" y="156" width="98" height="30" rx="15" fill="#0d2735" stroke="#22c55e" stroke-opacity="0.45"/>
-    <text x="555" y="176" text-anchor="middle">media</text>
-    <rect x="616" y="156" width="162" height="30" rx="15" fill="#0d2735" stroke="#a855f7" stroke-opacity="0.5"/>
-    <text x="697" y="176" text-anchor="middle">extra_crk configs</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="920" y="36" width="244" height="32" rx="16" fill="#0d2740" stroke="#0ea5e9" stroke-opacity="0.55"/>
+    <text x="1042" y="57" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dbeafe">ranked by user impact</text>
+    <text x="1164" y="94" text-anchor="end" font-size="12" fill="#94a3b8">Python 3.12+ · uv ready</text>
+    <text x="1164" y="114" text-anchor="end" font-size="12" fill="#94a3b8">Windows · Linux · macOS</text>
+    <text x="1164" y="134" text-anchor="end" font-size="12" fill="#94a3b8">upstream · Detanup01/gbe_fork_tools</text>
   </g>
 
-  <g transform="translate(836 42)">
-    <rect width="318" height="136" rx="16" fill="#050b16" stroke="#1e3a5f" stroke-width="1.5"/>
-    <circle cx="22" cy="20" r="4" fill="#f87171"/>
-    <circle cx="38" cy="20" r="4" fill="#fbbf24"/>
-    <circle cx="54" cy="20" r="4" fill="#34d399"/>
-    <g font-family="Consolas, 'Courier New', monospace" font-size="13">
-      <text x="20" y="54" fill="#7dd3fc">$</text>
-      <text x="36" y="54" fill="#e2e8f0">uv run python</text>
-      <text x="36" y="76" fill="#e2e8f0">generate_emu_config.py 421050</text>
-      <text x="20" y="104" fill="#5eead4">→</text>
-      <text x="36" y="104" fill="#94a3b8">_OUTPUT/421050/ built</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="13">
+    <!-- Overhaul -->
+    <rect x="36" y="160" width="270" height="212" rx="16" fill="#081528" stroke="#1e4b73" stroke-width="1.4"/>
+    <rect x="36" y="160" width="270" height="5" rx="2.5" fill="#38bdf8"/>
+    <text x="56" y="192" font-size="15" font-weight="800" letter-spacing="1" fill="#38bdf8">OVERHAUL</text>
+    <line x1="56" y1="204" x2="286" y2="204" stroke="#1e3a5f" stroke-width="1"/>
+    <g>
+      <circle cx="63" cy="226" r="9" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.65"/><text x="63" y="230" text-anchor="middle" font-size="10.5" font-weight="800" fill="#38bdf8">1</text><text x="80" y="230" font-size="13.5" font-weight="700" fill="#e2e8f0">Layered preset chain</text><text x="80" y="248" font-size="12" fill="#94a3b8">base → preset → app override</text>
+      <circle cx="63" cy="275" r="9" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.65"/><text x="63" y="279" text-anchor="middle" font-size="10.5" font-weight="800" fill="#38bdf8">2</text><text x="80" y="279" font-size="13.5" font-weight="700" fill="#e2e8f0">Complete config generation</text><text x="80" y="297" font-size="12" fill="#94a3b8">settings · achievements · cloud</text>
+      <circle cx="63" cy="324" r="9" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.65"/><text x="63" y="328" text-anchor="middle" font-size="10.5" font-weight="800" fill="#38bdf8">3</text><text x="80" y="328" font-size="13.5" font-weight="700" fill="#e2e8f0">Modular generator pipeline</text><text x="80" y="346" font-size="12" fill="#94a3b8">extra emulator configs included</text>
+    </g>
+
+    <!-- Improvements -->
+    <rect x="322" y="160" width="270" height="212" rx="16" fill="#081528" stroke="#1b5e57" stroke-width="1.4"/>
+    <rect x="322" y="160" width="270" height="5" rx="2.5" fill="#2dd4bf"/>
+    <text x="342" y="192" font-size="15" font-weight="800" letter-spacing="1" fill="#2dd4bf">IMPROVEMENTS</text>
+    <line x1="342" y1="204" x2="572" y2="204" stroke="#1e3a5f" stroke-width="1"/>
+    <g>
+      <circle cx="349" cy="226" r="9" fill="#2dd4bf" fill-opacity="0.16" stroke="#2dd4bf" stroke-opacity="0.65"/><text x="349" y="230" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2dd4bf">1</text><text x="366" y="230" font-size="13.5" font-weight="700" fill="#e2e8f0">Reliable Steam CM auth</text><text x="366" y="248" font-size="12" fill="#94a3b8">WebSocket :443 · retries · cache</text>
+      <circle cx="349" cy="275" r="9" fill="#2dd4bf" fill-opacity="0.16" stroke="#2dd4bf" stroke-opacity="0.65"/><text x="349" y="279" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2dd4bf">2</text><text x="366" y="279" font-size="13.5" font-weight="700" fill="#e2e8f0">Fast, resilient media fetch</text><text x="366" y="297" font-size="12" fill="#94a3b8">threaded downloads · HTTPS/DNS</text>
+      <circle cx="349" cy="324" r="9" fill="#2dd4bf" fill-opacity="0.16" stroke="#2dd4bf" stroke-opacity="0.65"/><text x="349" y="328" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2dd4bf">3</text><text x="366" y="328" font-size="13.5" font-weight="700" fill="#e2e8f0">Cross-platform + uv ready</text><text x="366" y="346" font-size="12" fill="#94a3b8">Python 3.12+ · Win/Linux/macOS</text>
+    </g>
+
+    <!-- Additions -->
+    <rect x="608" y="160" width="270" height="212" rx="16" fill="#081528" stroke="#6b4f1d" stroke-width="1.4"/>
+    <rect x="608" y="160" width="270" height="5" rx="2.5" fill="#fbbf24"/>
+    <text x="628" y="192" font-size="15" font-weight="800" letter-spacing="1" fill="#fbbf24">ADDITIONS</text>
+    <line x1="628" y1="204" x2="858" y2="204" stroke="#1e3a5f" stroke-width="1"/>
+    <g>
+      <circle cx="635" cy="226" r="9" fill="#fbbf24" fill-opacity="0.16" stroke="#fbbf24" stroke-opacity="0.65"/><text x="635" y="230" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fbbf24">1</text><text x="652" y="230" font-size="13.5" font-weight="700" fill="#e2e8f0">Seven emulator formats</text><text x="652" y="248" font-size="12" fill="#94a3b8">CODEX/RUNE/TENOKE + 4 more</text>
+      <circle cx="635" cy="275" r="9" fill="#fbbf24" fill-opacity="0.16" stroke="#fbbf24" stroke-opacity="0.65"/><text x="635" y="279" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fbbf24">2</text><text x="652" y="279" font-size="13.5" font-weight="700" fill="#e2e8f0">Full media &amp; extras suite</text><text x="652" y="297" font-size="12" fill="#94a3b8">-img · -scr · -vids · -scx · -acw</text>
+      <circle cx="635" cy="324" r="9" fill="#fbbf24" fill-opacity="0.16" stroke="#fbbf24" stroke-opacity="0.65"/><text x="635" y="328" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fbbf24">3</text><text x="652" y="328" font-size="13.5" font-weight="700" fill="#e2e8f0">Smarter CLI workflow</text><text x="652" y="346" font-size="12" fill="#94a3b8">-find · presets · launchers · docs</text>
+    </g>
+
+    <!-- Fixes -->
+    <rect x="894" y="160" width="270" height="212" rx="16" fill="#081528" stroke="#7a2438" stroke-width="1.4"/>
+    <rect x="894" y="160" width="270" height="5" rx="2.5" fill="#fb7185"/>
+    <text x="914" y="192" font-size="15" font-weight="800" letter-spacing="1" fill="#fb7185">FIXES</text>
+    <line x1="914" y1="204" x2="1144" y2="204" stroke="#1e3a5f" stroke-width="1"/>
+    <g>
+      <circle cx="921" cy="226" r="9" fill="#fb7185" fill-opacity="0.16" stroke="#fb7185" stroke-opacity="0.65"/><text x="921" y="230" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fb7185">1</text><text x="938" y="230" font-size="13.5" font-weight="700" fill="#e2e8f0">Path redaction guard</text><text x="938" y="248" font-size="12" fill="#94a3b8">safe when USER/USERNAME unset</text>
+      <circle cx="921" cy="275" r="9" fill="#fb7185" fill-opacity="0.16" stroke="#fb7185" stroke-opacity="0.65"/><text x="921" y="279" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fb7185">2</text><text x="938" y="279" font-size="13.5" font-weight="700" fill="#e2e8f0">Cloud-save &amp; DLC fixes</text><text x="938" y="297" font-size="12" fill="#94a3b8">placeholders · UFS order · dirN</text>
+      <circle cx="921" cy="324" r="9" fill="#fb7185" fill-opacity="0.16" stroke="#fb7185" stroke-opacity="0.65"/><text x="921" y="328" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fb7185">3</text><text x="938" y="328" font-size="13.5" font-weight="700" fill="#e2e8f0">Encoding &amp; CM fixes</text><text x="938" y="346" font-size="12" fill="#94a3b8">UTF-8 metadata · PR #42 CM</text>
     </g>
   </g>
 </svg>

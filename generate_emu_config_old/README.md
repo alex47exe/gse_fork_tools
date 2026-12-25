@@ -23,87 +23,9 @@ This is the actively maintained fork of [Detanup01/gbe_fork_tools](https://githu
 
 ## 🗺️ How it works
 
-```mermaid
-flowchart TB
-    subgraph INPUT [1. CLI, configuration and authentication]
-        ARGS["generate_emu_config<br/>switches + app IDs"] --> VALIDATE["Parse and validate switches<br/>output mode, preset, skip flags"]
-        VALIDATE --> AUTH{"Login method"}
-        AUTH -->|"my_login.txt / env vars / saved token"| LOGIN["Steam WebSocket CM login<br/>port 443 + EResult.Fail retries"]
-        AUTH -->|"-anon"| ANON["Anonymous session<br/>limited access"]
-    end
-
-    subgraph FETCH [2. Steam data acquisition]
-        PRODUCT["Product and app details<br/>names, icons, logos, launch, UFS, cloud dirs"]
-        DEPOTS["Depot and DLC lookup<br/>DLC names, branches, build ID, supported languages"]
-        STATS["Achievement and stats schema<br/>public profile owners, icons, localized text"]
-        CONFIG["Controller VDF configs"]
-        INVENTORY["Inventory item definitions"]
-    end
-
-    subgraph BUILD [3. Preset assembly and enrichment]
-        PRESET["Copy _DEFAULT chain<br/>_DEFAULT/0 → selected preset → optional _DEFAULT/&lt;appid&gt;"]
-        CFG_APP["Update configs.app.ini<br/>DLC entries, cloud saves, branch settings"]
-        CFG_USER["Update configs.user.ini<br/>account, language, country"]
-        CFG_OTHER["Keep configs.main.ini<br/>configs.overlay.ini"]
-    end
-
-    subgraph OPTIONAL [4. Optional outputs controlled by switches]
-        EMO["Extra config generators<br/>CODEX, RUNE, TENOKE, OnlineFix,<br/>ALI213, CreamAPI, SmokeAPI/Smoke"]
-        MEDIA["Media downloaders<br/>app_images, app_details, scx_gen"]
-        ACW["Achievement Watcher schemas<br/>ach_watcher_gen"]
-        BACKUP["Metadata and backup archive<br/>app_info/, app_backup/"]
-    end
-
-    subgraph RESULT [5. Output tree under _OUTPUT/appid]
-        SETTINGS["steam_settings/<br/>steam_appid.txt, configs.*.ini,<br/>achievements.json, stats.json, items.json,<br/>controller/, img/, depots.txt, branches.json"]
-        MISC["steam_misc/<br/>app_info/, app_backup/, app_screens/,<br/>app_videos/, app_scx/, extra_acw/, extra_crk/"]
-    end
-
-    LOGIN --> PRODUCT
-    LOGIN --> DEPOTS
-    LOGIN --> STATS
-    LOGIN --> CONFIG
-    LOGIN --> INVENTORY
-    ANON -.->|"limited"| PRODUCT
-    ANON -.->|"limited"| DEPOTS
-    PRODUCT --> PRESET
-    PRESET --> CFG_APP
-    PRESET --> CFG_USER
-    PRESET --> CFG_OTHER
-    DEPOTS --> CFG_APP
-    PRODUCT --> CFG_USER
-    DEPOTS --> EMO
-    STATS --> EMO
-    CFG_USER --> EMO
-    PRODUCT --> MEDIA
-    STATS --> ACW
-    PRODUCT --> BACKUP
-    VALIDATE -.->|"-cdx / -rne / -tenoke / -onlinefix / -emu_all"| EMO
-    VALIDATE -.->|"-img / -scr / -vids / -scx"| MEDIA
-    VALIDATE -.->|"-acw"| ACW
-    CFG_APP --> SETTINGS
-    CFG_USER --> SETTINGS
-    CFG_OTHER --> SETTINGS
-    STATS --> SETTINGS
-    CONFIG --> SETTINGS
-    INVENTORY --> SETTINGS
-    PRESET --> SETTINGS
-    EMO --> MISC
-    MEDIA --> MISC
-    ACW --> MISC
-    BACKUP --> MISC
-
-    classDef input fill:#e3f2fd,stroke:#1565c0,color:#0d47a1;
-    classDef fetch fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20;
-    classDef build fill:#fff3e0,stroke:#ef6c00,color:#e65100;
-    classDef optional fill:#fce4ec,stroke:#ad1457,color:#880e4f;
-    classDef result fill:#f3e5f5,stroke:#6a1b9a,color:#4a148c;
-    class ARGS,VALIDATE,AUTH,LOGIN,ANON input;
-    class PRODUCT,DEPOTS,STATS,CONFIG,INVENTORY fetch;
-    class PRESET,CFG_APP,CFG_USER,CFG_OTHER build;
-    class EMO,MEDIA,ACW,BACKUP optional;
-    class SETTINGS,MISC result;
-```
+<p align="center">
+  <img src="../assets/flow-generator.svg" alt="generate_emu_config internal workflow" width="100%">
+</p>
 
 The generator never invents a minimal config from scratch: it starts with the repository's complete commented preset templates, then updates or adds only the app-specific data.
 
@@ -139,79 +61,9 @@ All outputs are placed below `steam_misc/extra_crk/` inside the app output folde
 
 > CreamAPI and SmokeAPI/Smoke are DLC/inventory unlocker proxies that require the game's original Steam API and a legitimate Steam setup. They are not standalone offline emulators like Goldberg, CODEX, RUNE or TENOKE.
 
-```mermaid
-flowchart LR
-    subgraph INPUTS [Shared inputs]
-        APP["appid"]
-        IDENT["configs.user.ini<br/>account_name, account_steamid"]
-        LANG["configs.user.ini<br/>language, ip_country"]
-        DLC["DLC list<br/>id + name"]
-        ACH["Achievement schema<br/>name, displayName, description,<br/>icons, hidden"]
-    end
-
-    subgraph GENERATORS [Generator modules]
-        CDX["cdx_gen.py<br/>-cdx / -cdx_sc / -cdx_all"]
-        RNE["rne_gen.py<br/>-rne / -rne_steak / -rne_sc / -rne_all"]
-        TNK["tnk_gen.py<br/>-tenoke / -tnk"]
-        ONF["onlinefix_gen.py<br/>-onlinefix / -onfix"]
-        ALI["ali213_gen.py<br/>-ali213"]
-        CRM["creamapi_gen.py<br/>-creamapi / -cream"]
-        SMK["smoke_gen.py<br/>-smokeapi / -smoke / -smoke_all"]
-    end
-
-    subgraph OUTPUTS [steam_misc/extra_crk/]
-        CDXOUT["CODEX/steam_emu.ini<br/>CODEX/SteamClient/steam_emu.ini"]
-        RNEOUT["RUNE/steam_emu.ini<br/>RUNE/Steakclient/steak_emu.ini<br/>RUNE/SteamClient/steam_emu.ini"]
-        TNKOUT["TENOKE/tenoke.ini"]
-        ONFOUT["OnlineFix/OnlineFix.ini"]
-        ALIOUT["ALI213/SteamConfig.ini"]
-        CRMOUT["CreamAPI/cream_api.ini"]
-        SMKOUT["SmokeAPI/SmokeAPI.config.json<br/>Smoke/smoke.config.zon"]
-    end
-
-    APP --> CDX
-    APP --> RNE
-    APP --> TNK
-    APP --> ONF
-    APP --> ALI
-    APP --> CRM
-    APP --> SMK
-    IDENT --> CDX
-    IDENT --> RNE
-    IDENT --> TNK
-    IDENT --> ALI
-    LANG --> CDX
-    LANG --> RNE
-    LANG --> TNK
-    LANG --> ONF
-    LANG --> ALI
-    LANG --> CRM
-    DLC --> CDX
-    DLC --> RNE
-    DLC --> TNK
-    DLC --> ONF
-    DLC --> ALI
-    DLC --> CRM
-    DLC --> SMK
-    ACH --> CDX
-    ACH --> RNE
-    ACH --> TNK
-    ACH --> ONF
-    CDX --> CDXOUT
-    RNE --> RNEOUT
-    TNK --> TNKOUT
-    ONF --> ONFOUT
-    ALI --> ALIOUT
-    CRM --> CRMOUT
-    SMK --> SMKOUT
-
-    classDef input fill:#e3f2fd,stroke:#1565c0,color:#0d47a1;
-    classDef gen fill:#fff3e0,stroke:#ef6c00,color:#e65100;
-    classDef out fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20;
-    class APP,IDENT,LANG,DLC,ACH input;
-    class CDX,RNE,TNK,ONF,ALI,CRM,SMK gen;
-    class CDXOUT,RNEOUT,TNKOUT,ONFOUT,ALIOUT,CRMOUT,SMKOUT out;
-```
+<p align="center">
+  <img src="../assets/flow-emulator-dispatch.svg" alt="Emulator config generator dispatch" width="100%">
+</p>
 
 ## 📦 Requirements
 
@@ -358,36 +210,9 @@ Generated configs start from complete commented templates instead of minimal fra
 
 Folders are copied in the order `0` → selected preset → `<appid>`, so later files override earlier ones.
 
-```mermaid
-flowchart LR
-    subgraph BASE [_DEFAULT/0 - shared base]
-        B1["Emulator version marker"]
-        B2["steam_misc/tools/<br/>7za, au3 scripts, helper launchers"]
-    end
-
-    subgraph PRESET [_DEFAULT/preset - complete config, default 1]
-        P1["steam_settings/configs.*.ini<br/>configs.app.ini, configs.main.ini,<br/>configs.overlay.ini, configs.user.ini"]
-        P2["Fonts, controller glyphs,<br/>overlay sounds, avatars"]
-    end
-
-    subgraph APP [_DEFAULT/appid - optional override]
-        A1["Per-app files copied last<br/>override earlier preset layers"]
-    end
-
-    subgraph OUT [_OUTPUT/appid/]
-        O1["steam_settings/"]
-        O2["steam_misc/"]
-    end
-
-    B1 --> P1
-    B2 --> O2
-    P1 --> A1
-    P2 --> A1
-    A1 --> O1
-    A1 --> O2
-    B1 --> O1
-    P2 --> O1
-```
+<p align="center">
+  <img src="../assets/flow-presets.svg" alt="Preset layering and override order" width="100%">
+</p>
 
 The bundled default preset includes:
 
@@ -474,6 +299,8 @@ _OUTPUT/
       depots.txt
       branches.json
       achievements.json
+      achievements.sets.json
+      achievements.sh.json
       stats.json
       items.json
       default_items.json
@@ -588,7 +415,9 @@ The CODEX and RUNE `[Interfaces]` sections list all 39 interface keys recognized
 | `configs.main.ini`, `configs.overlay.ini`, `configs.user.ini` | Complete commented defaults from the selected preset |
 | `supported_languages.txt` | Steam `common.supported_languages` |
 | `depots.txt`, `branches.json` | Steam product/depot info |
-| `achievements.json`, `stats.json`, `img/` | Achievement schema from public profile owners |
+| `achievements.json`, `stats.json`, `img/` | Achievement schema from public profile owners, including UGS group/bit metadata |
+| `achievements.sets.json` | Native Steam achievement groups when present in the schema |
+| `achievements.sh.json` | Raw SteamHunters achievement groups fallback when no native groups exist |
 | `items.json`, `default_items.json` | Steam Inventory archive |
 | `controller/` | Parsed Steam controller VDF action sets |
 | `steam_misc/app_info/` | App product info, store details and launch/UFS metadata |

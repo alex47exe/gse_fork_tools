@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="t d">
+  <title id="t">Preset layering and override order</title>
+  <desc id="d">Preset layering and override order workflow schematic.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071021"/>
+      <stop offset="0.55" stop-color="#0b1a33"/>
+      <stop offset="1" stop-color="#0c2a2e"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="0.6" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#38bdf8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/></marker><marker id="m-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2dd4bf"/></marker><marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#34d399"/></marker><marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#fbbf24"/></marker><marker id="m-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#fb923c"/></marker><marker id="m-pink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f472b6"/></marker><marker id="m-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#fb7185"/></marker><marker id="m-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c084fc"/></marker><marker id="m-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#67e8f9"/></marker><marker id="m-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+  </defs>
+  <rect width="1200" height="430" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="430" rx="20" fill="url(#grid)"/>
+  <text x="36" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="url(#titleGrad)">Preset layering and override order</text>
+  <text x="1164" y="40" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#94a3b8">copy order: base → preset → per-app override</text>
+  <line x1="36" y1="54" x2="1164" y2="54" stroke="#1e3a5f" stroke-width="1.2"/>
+  <rect x="44" y="130" width="236" height="200" rx="12" fill="#0b1a2f" stroke="#38bdf8" stroke-width="1.4"/>
+<rect x="44" y="142" width="4" height="176" rx="2" fill="#38bdf8"/>
+<text x="60" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">1 · _DEFAULT/0</text>
+<text x="60" y="175" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">shared base</text>
+<text x="60" y="193" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">emulator version marker</text>
+<text x="60" y="211" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">steam_misc/tools/</text>
+<text x="60" y="229" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">7za · au3 scripts</text>
+<text x="60" y="247" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">helper launchers</text>
+<text x="60" y="265" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="400" fill="#38bdf8" text-anchor="start">gse_* helpers</text>
+<rect x="350" y="82" width="238" height="296" rx="12" fill="#0b1a2f" stroke="#fbbf24" stroke-width="1.4"/>
+<rect x="350" y="94" width="4" height="272" rx="2" fill="#fbbf24"/>
+<text x="366" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">2 · _DEFAULT/preset</text>
+<text x="366" y="127" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">complete commented configs</text>
+<text x="366" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">default preset: 1</text>
+<text x="366" y="163" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">-def1 … -def5</text>
+<text x="366" y="181" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start"></text>
+<text x="366" y="199" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">configs.app.ini</text>
+<text x="366" y="217" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">configs.main.ini</text>
+<text x="366" y="235" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">configs.overlay.ini</text>
+<text x="366" y="253" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">configs.user.ini</text>
+<text x="366" y="271" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">fonts · glyphs · sounds</text>
+<text x="366" y="289" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">avatars</text>
+<rect x="656" y="130" width="236" height="200" rx="12" fill="#0b1a2f" stroke="#c084fc" stroke-width="1.4"/>
+<rect x="656" y="142" width="4" height="176" rx="2" fill="#c084fc"/>
+<text x="672" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">3 · _DEFAULT/appid</text>
+<text x="672" y="175" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">optional per-app override</text>
+<text x="672" y="193" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">copied last</text>
+<text x="672" y="211" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">overrides earlier</text>
+<text x="672" y="229" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">preset layers</text>
+<rect x="962" y="82" width="224" height="296" rx="12" fill="#0b1a2f" stroke="#2dd4bf" stroke-width="1.4"/>
+<rect x="962" y="94" width="4" height="272" rx="2" fill="#2dd4bf"/>
+<text x="978" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">4 · _OUTPUT/appid/</text>
+<text x="978" y="127" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">steam_settings/</text>
+<text x="978" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">configs.*.ini</text>
+<text x="978" y="163" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">achievements.json</text>
+<text x="978" y="181" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">stats.json</text>
+<text x="978" y="199" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">items.json</text>
+<text x="978" y="217" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">controller/ · img/</text>
+<text x="978" y="235" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">steam_misc/</text>
+<text x="978" y="253" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#cbd5e1" text-anchor="start">app_info/ · extra_crk/</text>
+<path d="M 280 230 H 350" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-blue)"/>
+<path d="M 588 230 H 656" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-amber)"/>
+<path d="M 892 230 H 962" fill="none" stroke="#c084fc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" marker-end="url(#m-purple)"/>
+<text x="315" y="217" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8" text-anchor="middle">copy base</text>
+<text x="622" y="217" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8" text-anchor="middle">overlay preset</text>
+<text x="927" y="217" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8" text-anchor="middle">apply override</text>
+<text x="600" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94a3b8" text-anchor="middle">Later layers override earlier files; the final tree is written under _OUTPUT/&lt;appid&gt;/.</text>
+</svg>
