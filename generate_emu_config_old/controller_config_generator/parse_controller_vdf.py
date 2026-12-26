@@ -59,6 +59,8 @@ def add_input_bindings(group, bindings, force_binding=None, keymap=None):
         return bindings
 
     for input_name, input_val in group["inputs"].items():
+        if not isinstance(input_val, dict):
+            continue
         for act_name, act_val in input_val.items():
             if not isinstance(act_val, dict):
                 continue
@@ -102,7 +104,9 @@ def add_input_bindings(group, bindings, force_binding=None, keymap=None):
 
 def generate_controller_config(controller_vdf: str, config_dir: str) -> None:
     data = vdf.loads(controller_vdf, mapper=vdf.VDFDict, merge_duplicate_keys=False)
-    mappings = data["controller_mappings"]
+    mappings = data.get("controller_mappings")
+    if not isinstance(mappings, dict):
+        return
 
     def get_all_for(mapping, key):
         if hasattr(mapping, "get_all_for"):
@@ -110,7 +114,7 @@ def generate_controller_config(controller_vdf: str, config_dir: str) -> None:
         return [v for k, v in mapping.items() if k == key]
 
     groups = get_all_for(mappings, "group")
-    groups_byid = {g["id"]: g for g in groups}
+    groups_byid = {g["id"]: g for g in groups if isinstance(g, dict) and "id" in g}
 
     actions = get_all_for(mappings, "actions")
     action_list = [k for a in actions for k in a]
@@ -119,10 +123,14 @@ def generate_controller_config(controller_vdf: str, config_dir: str) -> None:
     all_bindings = {}
 
     for preset in presets:
-        name = preset["name"]
+        name = preset.get("name")
+        if not name:
+            continue
         if action_list and (name not in action_list) and name.lower() != 'default':
             continue
-        group_bindings = preset["group_source_bindings"]
+        group_bindings = preset.get("group_source_bindings")
+        if not isinstance(group_bindings, dict):
+            continue
         bindings = {}
 
         for number, val in group_bindings.items():
@@ -137,10 +145,13 @@ def generate_controller_config(controller_vdf: str, config_dir: str) -> None:
             if not group:
                 continue
 
+            raw_group_mode = group.get("mode")
+            group_mode = raw_group_mode.lower() if isinstance(raw_group_mode, str) else ""
+
             if mode in ["switch", "button_diamond", "dpad", "single_button"]:
                 bindings = add_input_bindings(group, bindings)
             elif mode in ["left_trigger", "right_trigger"]:
-                if group["mode"].lower() == "trigger":
+                if group_mode == "trigger":
                     for gk, gv in group.items():
                         if gk.lower() == "gameactions" and name in gv:
                             action_name = gv[name]
@@ -153,10 +164,15 @@ def generate_controller_config(controller_vdf: str, config_dir: str) -> None:
                         if gk.lower() == "inputs":
                             binding = "DLTRIGGER" if mode == "left_trigger" else "DRTRIGGER"
                             bindings = add_input_bindings(group, bindings, binding)
+                elif group_mode:
+                    print_status(f"Unhandled trigger mode: {raw_group_mode}", "warn")
                 else:
-                    print_status(f"Unhandled trigger mode: {group['mode']}", "warn")
+                    print_status(f"Missing mode in trigger group '{number}' ({mode})", "warn")
+                    if "inputs" in group:
+                        binding = "DLTRIGGER" if mode == "left_trigger" else "DRTRIGGER"
+                        bindings = add_input_bindings(group, bindings, binding)
             elif mode in ["joystick", "right_joystick"]:
-                if group["mode"].lower() in ["joystick_move", "joystick_mouse"]:
+                if group_mode in ["joystick_move", "joystick_mouse"]:
                     for gk, gv in group.items():
                         if gk.lower() == "gameactions" and name in gv:
                             action_name = gv[name]
@@ -169,7 +185,7 @@ def generate_controller_config(controller_vdf: str, config_dir: str) -> None:
                         if gk.lower() == "inputs":
                             binding = "LSTICK" if mode == "joystick" else "RSTICK"
                             bindings = add_input_bindings(group, bindings, binding)
-                elif group["mode"].lower() == "dpad":
+                elif group_mode == "dpad":
                     if mode == "joystick":
                         binding_map = {
                             "dpad_north": "DLJOYUP", "dpad_south": "DLJOYDOWN",
@@ -182,8 +198,12 @@ def generate_controller_config(controller_vdf: str, config_dir: str) -> None:
                             "dpad_west": "DRJOYLEFT", "dpad_east": "DRJOYRIGHT", "click": "RSTICK"
                         }
                         bindings = add_input_bindings(group, bindings, keymap=binding_map)
+                elif group_mode:
+                    print_status(f"Unhandled joy mode: {raw_group_mode}", "warn")
                 else:
-                    print_status(f"Unhandled joy mode: {group['mode']}", "warn")
+                    print_status(f"Missing mode in joystick group '{number}' ({mode})", "warn")
+                    if "inputs" in group:
+                        bindings = add_input_bindings(group, bindings)
             else:
                 if "inputs" in group:
                     bindings = add_input_bindings(group, bindings)
