@@ -526,6 +526,8 @@ def parse_branches(branches: dict) -> list[dict]:
     ret = []
     for branch_name in  branches:
         branch_data: dict = branches[branch_name]
+        if not isinstance(branch_data, dict):
+            continue
         branch_info = {
             'name': branch_name,
             'description': f'{branch_data.get("description", "")}',
@@ -561,35 +563,42 @@ def parse_branches(branches: dict) -> list[dict]:
 # DLC, Depots, Branches
 def get_depots_infos(raw_infos, appid):
     #print(f"[ ] Finding DLC infos...")
+    dlc_list = set()
+    depot_app_list = set()
+    all_depots = set()
+    all_branches = []
     try:
-        dlc_list = set()
-        depot_app_list = set()
-        all_depots = set()
-        all_branches = []
         try:
             dlc_list = set(map(lambda a: int(f"{a}".strip()), raw_infos["extended"]["listofdlc"].split(",")))
         except Exception:
             #print(f"[?] Could not get DLCs info. Is there any depot for {appid}?")
             pass
         
-        if "depots" in raw_infos:
+        if "depots" in raw_infos and isinstance(raw_infos["depots"], dict):
             depots : dict[str, object] = raw_infos["depots"]
             for dep in depots:
                 depot_info = depots[dep]
-                if "dlcappid" in depot_info:
-                    dlc_list.add(int(depot_info["dlcappid"]))
-                if "depotfromapp" in depot_info:
-                    depot_app_list.add(int(depot_info["depotfromapp"]))
+                if isinstance(depot_info, dict):
+                    if "dlcappid" in depot_info:
+                        try:
+                            dlc_list.add(int(depot_info["dlcappid"]))
+                        except (TypeError, ValueError):
+                            pass
+                    if "depotfromapp" in depot_info:
+                        try:
+                            depot_app_list.add(int(depot_info["depotfromapp"]))
+                        except (TypeError, ValueError):
+                            pass
                 if dep.isnumeric():
                     all_depots.add(int(dep))
-                elif f'{dep}'.lower() == 'branches':
+                elif f'{dep}'.lower() == 'branches' and isinstance(depot_info, dict):
                     all_branches.extend(parse_branches(depot_info))
         #else:
             #print(f"[?] Could not get depots info. Is there any DLC for {appid}?")
         
         return (dlc_list, depot_app_list, all_depots, all_branches)
     except Exception:
-        return (set(), set(), set())
+        return (dlc_list, depot_app_list, all_depots, all_branches)
     
 
 def check_internet(
